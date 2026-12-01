@@ -1,0 +1,1543 @@
+/* ==========================================================================
+   PULSO. REVISTA MUSICAL INDEPENDIENTE - ESTILOS EDITORIALES
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@400;500;600;700&family=Syne:wght@700;800;900&display=swap');
+
+:root {
+    --color-lime: #bbf202;
+    --color-blue: #2437f6;
+    --color-cream: #f4efe6;
+    --color-coral: #ff3a2d;
+    --color-black: #0d0d0d;
+    --color-white: #ffffff;
+    --color-purple: #6225b8;
+    --color-gray-dark: #1a1a1a;
+    --color-gray-light: #e5e0d8;
+
+    --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-cream);
+    color: var(--color-black);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   1. TICKER / MARQUEE SUPERIOR
+   ========================================================================== */
+.ticker-wrap {
+    background-color: var(--color-lime);
+    color: var(--color-black);
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--color-black);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.ticker-content {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   2. NAVEGACIÓN PRINCIPAL (NAVBAR)
+   ========================================================================== */
+.main-header {
+    background-color: var(--color-cream);
+    border-bottom: 2px solid var(--color-black);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.nav-links a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--color-blue);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 38px;
+    border: 1px solid var(--color-black);
+    background: transparent;
+    color: var(--color-black);
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.btn-nav-login {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s;
+}
+
+.btn-nav-login:hover {
+    background-color: var(--color-blue);
+}
+
+.registration-notice {
+    max-width: 1400px;
+    margin: 16px auto 0;
+    padding: 14px 20px;
+    color: #174b2b;
+    background: #e8f4e8;
+    border: 1px solid #9fc5a5;
+    border-left: 5px solid #31834a;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   3. HERO / PORTADA (MÉXICO SUENA)
+   ========================================================================== */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 580px;
+    border-bottom: 2px solid var(--color-black);
+}
+
+.hero-left {
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 2px solid var(--color-black);
+    background-color: var(--color-cream);
+}
+
+.hero-tags {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero-title {
+    margin: 40px 0;
+}
+
+.hero-title-sans {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(60px, 9vw, 110px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+}
+
+.hero-title-serif {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(65px, 10vw, 125px);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 1px;
+}
+
+.hero-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.hero-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 24px;
+    max-width: 320px;
+    line-height: 1.3;
+}
+
+.btn-circle-arrow {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--color-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-circle-arrow:hover {
+    background-color: var(--color-lime);
+    transform: scale(1.05);
+}
+
+.hero-right {
+    position: relative;
+    background: #111;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-cover-art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(110%);
+}
+
+.hero-vinyl {
+    position: relative;
+    width: min(78%, 480px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.hero-vinyl-record {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    clip-path: circle(42.4% at 49.6% 50.4%);
+    animation: vinyl-spin 12s linear infinite;
+}
+
+.hero-vinyl-label {
+    position: absolute;
+    top: 50.4%;
+    left: 49.6%;
+    width: 27%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    color: #141414;
+    font-family: var(--font-display);
+    font-size: clamp(8px, 1.1vw, 13px);
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+}
+
+.hero-vinyl-label strong {
+    font-size: 1.08em;
+}
+
+.hero-vinyl-label span {
+    color: #4a3b1e;
+    font-weight: 900;
+}
+
+@keyframes vinyl-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hero-badge-neon {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    border: 1px solid var(--color-lime);
+    color: var(--color-lime);
+    padding: 6px 12px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(187, 242, 2, 0.6);
+}
+
+/* ==========================================================================
+   4. MANIFIESTO EDITORIAL [ 01 ]
+   ========================================================================== */
+.manifesto-section {
+    padding: 90px 50px;
+    border-bottom: 2px solid var(--color-black);
+    background-color: var(--color-cream);
+}
+
+.manifesto-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.manifesto-tag {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.manifesto-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 75px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -1.5px;
+}
+
+.manifesto-desc {
+    font-size: 20px;
+    color: #333333;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.btn-editorial-arrow {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   5. SECCIÓN FRECUENCIAS "¿QUÉ TE MUEVE?" (AZUL KLEIN)
+   ========================================================================== */
+.frequency-section {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+    border-bottom: 2px solid var(--color-black);
+}
+
+.frequency-tabs {
+    display: flex;
+    border-bottom: 2px solid var(--color-black);
+}
+
+.freq-tab {
+    padding: 16px 35px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-right: 2px solid var(--color-black);
+    border-top: none;
+    border-left: none;
+    border-bottom: none;
+    background: transparent;
+    color: var(--color-white);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.freq-tab.active {
+    background-color: var(--color-lime);
+    color: var(--color-black);
+}
+
+.frequency-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 70px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.freq-tag {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.freq-headline {
+    font-family: var(--font-display);
+    font-size: clamp(55px, 8vw, 95px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+}
+
+.freq-headline .accent-lime {
+    color: var(--color-lime);
+}
+
+.freq-quote-box {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.freq-quote-mark {
+    color: var(--color-lime);
+    font-family: var(--font-serif);
+    font-size: 80px;
+    line-height: 0.5;
+}
+
+.freq-quote-text {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4.5vw, 55px);
+    font-style: italic;
+    line-height: 1.15;
+}
+
+.freq-quote-foot {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ==========================================================================
+   6. SELECCIÓN DE LA REDACCIÓN / ÚLTIMAS HISTORIAS
+   ========================================================================== */
+.stories-section {
+    padding: 80px 50px;
+    background-color: var(--color-cream);
+    border-bottom: 2px solid var(--color-black);
+}
+
+.stories-header {
+    max-width: 1400px;
+    margin: 0 auto 50px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.stories-tag {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.stories-main-title {
+    font-family: var(--font-display);
+    font-size: clamp(45px, 6vw, 80px);
+    font-weight: 900;
+    line-height: 0.9;
+}
+
+.stories-main-title .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+.stories-subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 24px;
+    max-width: 320px;
+    line-height: 1.3;
+}
+
+.stories-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 2px solid var(--color-black);
+    background-color: var(--color-black);
+    gap: 2px;
+}
+
+.story-card {
+    background-color: var(--color-cream);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-top-bar {
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--color-black);
+}
+
+.card-top-bar.lime { background-color: var(--color-lime); color: var(--color-black); }
+.card-top-bar.blue { background-color: var(--color-blue); color: var(--color-white); }
+.card-top-bar.coral { background-color: var(--color-coral); color: var(--color-white); }
+
+.card-visual-header {
+    padding: 30px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--color-black);
+}
+
+.card-visual-header.lime { background-color: var(--color-lime); color: var(--color-black); }
+.card-visual-header.blue { background-color: var(--color-blue); color: var(--color-white); }
+.card-visual-header.coral { background-color: var(--color-coral); color: var(--color-white); }
+
+.card-num {
+    font-family: var(--font-display);
+    font-size: 85px;
+    font-weight: 900;
+    line-height: 0.8;
+}
+
+.card-soundwaves {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    height: 70px;
+}
+
+.card-soundwaves span {
+    width: 3px;
+    background-color: currentColor;
+    border-radius: 2px;
+}
+
+.card-body {
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.card-excerpt {
+    font-size: 14px;
+    color: #444444;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   7. RADAR MEXICANO (TRES BANDAS QUE RESISTEN)
+   ========================================================================== */
+.radar-section {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 80px 50px;
+    border-bottom: 2px solid var(--color-black);
+}
+
+.radar-header {
+    max-width: 1400px;
+    margin: 0 auto 50px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.radar-tag {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.radar-title {
+    font-family: var(--font-display);
+    font-size: clamp(45px, 6vw, 85px);
+    font-weight: 900;
+    line-height: 0.9;
+}
+
+.radar-title .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+.radar-arrow {
+    color: var(--color-lime);
+    font-size: 55px;
+}
+
+.radar-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.band-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.band-artwork {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border: 2px solid var(--color-black);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.band-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.35s ease;
+}
+
+.band-card:hover .band-photo {
+    transform: scale(1.04);
+}
+
+.band-badges {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+.badge-num {
+    background-color: var(--color-lime);
+    color: var(--color-black);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.badge-mx {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.band-meta {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 8px;
+}
+
+.band-name {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.band-link {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--color-white);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   8. RECOMENDACIONES MUSICALES
+   ========================================================================== */
+.recommendations-section {
+    background-color: var(--color-lime);
+    color: var(--color-black);
+    padding: 80px 50px;
+    border-bottom: 2px solid var(--color-black);
+}
+
+.recommendations-header {
+    max-width: 1400px;
+    margin: 0 auto 42px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+}
+
+.recommendations-tag,
+.recommendation-genre {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.recommendations-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 78px);
+    font-weight: 900;
+    line-height: 0.92;
+}
+
+.recommendations-title .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+.recommendations-intro {
+    max-width: 380px;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.recommendation-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.recommendation-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-cream);
+    border: 2px solid var(--color-black);
+}
+
+.recommendation-artwork {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-bottom: 2px solid var(--color-black);
+    background: var(--color-black);
+}
+
+.recommendation-artwork img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.recommendation-photo--portrait {
+    object-position: center 20%;
+}
+
+.recommendation-card:hover .recommendation-artwork img {
+    transform: scale(1.04);
+}
+
+.recommendation-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 9px;
+    background: var(--color-lime);
+    border: 1px solid var(--color-black);
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.recommendation-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    align-items: flex-start;
+    padding: 22px;
+}
+
+.recommendation-genre {
+    margin-bottom: 8px;
+    color: #4a4a4a;
+    font-size: 10px;
+}
+
+.recommendation-track {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.4vw, 34px);
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+.recommendation-artist {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 8px 0 16px;
+}
+
+.recommendation-note {
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.recommendation-link {
+    margin-top: auto;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 12px 14px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.recommendation-link:hover {
+    background-color: var(--color-blue);
+}
+
+/* ==========================================================================
+   9. NEWSLETTER ("ENTRA EN FRECUENCIA" - AZUL)
+   ========================================================================== */
+.newsletter-section {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+    padding: 90px 50px;
+    border-bottom: 2px solid var(--color-black);
+}
+
+.newsletter-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.nl-tag {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.nl-title {
+    font-family: var(--font-display);
+    font-size: clamp(45px, 6vw, 85px);
+    font-weight: 900;
+    line-height: 0.9;
+}
+
+.nl-title .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+.nl-desc {
+    font-size: 22px;
+    line-height: 1.4;
+    margin-bottom: 35px;
+}
+
+.nl-input-group {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--color-white);
+    margin-bottom: 20px;
+}
+
+.nl-input-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.nl-input {
+    background: transparent;
+    border: none;
+    color: var(--color-white);
+    font-size: 24px;
+    padding: 12px 0;
+    width: 100%;
+    outline: none;
+    font-family: var(--font-body);
+}
+
+.nl-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.nl-submit-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-white);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0 10px;
+    transition: transform 0.2s;
+}
+
+.nl-submit-btn:hover {
+    transform: translateX(5px);
+}
+
+.nl-checkbox-wrapper {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.nl-checkbox-wrapper a {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.nl-disclaimer {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   10. TÉRMINOS Y CONDICIONES
+   ========================================================================== */
+.terms-section {
+    padding: clamp(48px, 8vw, 100px) clamp(20px, 6vw, 80px);
+    background-color: var(--color-cream);
+    border-bottom: 2px solid var(--color-black);
+}
+
+.terms-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.terms-heading {
+    max-width: 900px;
+    margin-bottom: 56px;
+}
+
+.terms-kicker {
+    margin-bottom: 18px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.terms-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 0.95;
+}
+
+.terms-title .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+.terms-intro {
+    max-width: 740px;
+    margin-top: 28px;
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.5;
+}
+
+.terms-draft-note {
+    max-width: 820px;
+    margin-top: 24px;
+    padding: 18px 20px;
+    border: 2px solid var(--color-black);
+    background-color: var(--color-lime);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.terms-updated {
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.terms-content {
+    max-width: 900px;
+}
+
+.terms-content section {
+    padding: 24px 0;
+    border-top: 1px solid var(--color-black);
+}
+
+.terms-content h2 {
+    margin-bottom: 10px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.terms-content p {
+    max-width: 820px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.terms-content a {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+.main-footer {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 70px 50px 30px 50px;
+}
+
+.footer-top {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 50px;
+    border-bottom: 1px solid #222;
+}
+
+.footer-brand .logo {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.footer-tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 18px;
+    color: #888888;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 30px auto 0 auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+}
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .hero-section,
+    .manifesto-container,
+    .frequency-grid,
+    .stories-grid,
+    .radar-grid,
+    .recommendation-grid,
+    .newsletter-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .hero-left {
+        min-width: 0;
+        padding: 48px 32px;
+        border-right: none;
+        border-bottom: 2px solid var(--color-black);
+    }
+
+    .hero-right {
+        min-height: 400px;
+    }
+
+    .hero-section > *,
+    .manifesto-container > *,
+    .frequency-grid > *,
+    .stories-grid > *,
+    .radar-grid > *,
+    .recommendation-grid > *,
+    .newsletter-grid > * {
+        min-width: 0;
+    }
+
+    .stories-grid,
+    .radar-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-vinyl {
+        width: min(78%, 360px);
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-container {
+        position: relative;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .nav-links,
+    .nav-links.is-open {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 30px;
+        background: var(--color-cream);
+        border-bottom: 2px solid var(--color-black);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+    }
+}
+
+@media (max-width: 600px) {
+    main section[id] {
+        scroll-margin-top: 76px;
+    }
+
+    .nav-container {
+        position: relative;
+        padding: 12px 18px;
+        gap: 12px;
+    }
+
+    .logo {
+        flex: 0 0 auto;
+        font-size: 22px;
+    }
+
+    .nav-actions {
+        flex: 0 0 auto;
+        gap: 8px;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .btn-nav-login {
+        padding: 8px 7px;
+        font-size: 10px;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .nav-links,
+    .nav-links.is-open {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 18px;
+        background: var(--color-cream);
+        border-bottom: 2px solid var(--color-black);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+    }
+
+    .hero-left {
+        padding: 38px 22px;
+    }
+
+    .hero-tags {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        font-size: 10px;
+        letter-spacing: 0.6px;
+    }
+
+    .hero-title {
+        margin: 34px 0;
+    }
+
+    .hero-title-sans {
+        font-size: clamp(36px, 10.5vw, 58px);
+        letter-spacing: -1px;
+    }
+
+    .hero-title-serif {
+        font-size: clamp(52px, 15vw, 78px);
+        letter-spacing: 0;
+    }
+
+    .hero-footer {
+        gap: 16px;
+    }
+
+    .hero-quote {
+        font-size: 20px;
+    }
+
+    .btn-circle-arrow {
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+    }
+
+    .hero-right {
+        min-height: clamp(280px, 82vw, 360px);
+    }
+
+    .hero-vinyl {
+        width: min(76vw, 310px);
+    }
+
+    .hero-badge-neon {
+        top: 14px;
+        right: 14px;
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+    .manifesto-section,
+    .stories-section,
+    .radar-section,
+    .recommendations-section,
+    .newsletter-section {
+        padding: 56px 22px;
+    }
+
+    .manifesto-container,
+    .frequency-grid,
+    .stories-grid,
+    .radar-grid,
+    .recommendation-grid,
+    .newsletter-grid {
+        gap: 30px;
+    }
+
+    .manifesto-title,
+    .stories-main-title,
+    .radar-title,
+    .nl-title {
+        font-size: clamp(28px, 8vw, 46px);
+    }
+
+    .manifesto-desc,
+    .nl-desc {
+        font-size: 18px;
+    }
+
+    .frequency-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .freq-tab {
+        padding: 12px 4px;
+        font-size: clamp(7px, 2vw, 8px);
+        letter-spacing: 0;
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+    .frequency-grid {
+        padding: 50px 22px;
+    }
+
+    .freq-headline {
+        font-size: clamp(34px, 10vw, 50px);
+        letter-spacing: -1px;
+    }
+
+    .freq-headline .accent-lime {
+        font-size: clamp(22px, 7vw, 40px);
+    }
+
+    .freq-quote-text {
+        font-size: clamp(30px, 9vw, 42px);
+    }
+
+    .freq-quote-foot {
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+
+    .stories-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .stories-subtitle {
+        max-width: none;
+        font-size: 21px;
+    }
+
+    .stories-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card-visual-header {
+        padding: 24px 20px;
+        gap: 16px;
+    }
+
+    .card-num {
+        font-size: 58px;
+    }
+
+    .card-soundwaves {
+        gap: 8px;
+    }
+
+    .card-body {
+        padding: 24px 20px;
+    }
+
+    .radar-header {
+        gap: 12px;
+        margin-bottom: 32px;
+        align-items: flex-start;
+    }
+
+    .radar-arrow {
+        font-size: 30px;
+    }
+
+    .radar-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+    }
+
+    .band-meta {
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+
+    .recommendations-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .recommendations-title {
+        font-size: clamp(28px, 8vw, 46px);
+    }
+
+    .recommendations-intro {
+        font-size: 18px;
+    }
+
+    .recommendation-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .recommendation-content {
+        padding: 18px;
+    }
+
+    .recommendation-track {
+        font-size: clamp(24px, 7vw, 34px);
+    }
+
+    .recommendation-link {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .nl-input {
+        min-width: 0;
+        font-size: 18px;
+    }
+
+    .nl-checkbox-wrapper {
+        font-size: 11px;
+    }
+
+    .main-footer {
+        padding: 50px 22px 24px;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .footer-top {
+        padding-bottom: 30px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .footer-bottom {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-container {
+        padding-right: 12px;
+        padding-left: 12px;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .btn-nav-login {
+        padding: 6px;
+        font-size: 9px;
+    }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-vinyl-record {
+        animation: none;
+    }
+}

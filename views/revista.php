@@ -1,0 +1,564 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$titulosPagina = [
+    'historias' => 'Historias',
+    'artistas' => 'Artistas',
+    'escucha' => 'Escucha',
+    'suscribete' => 'Suscríbete',
+    'terminos' => 'Términos y condiciones',
+    'privacidad' => 'Aviso de privacidad'
+];
+$paginasDisponibles = array_keys($titulosPagina);
+$paginaActual = $_GET['pagina'] ?? 'inicio';
+
+if (!is_string($paginaActual) || $paginaActual !== 'inicio' && !in_array($paginaActual, $paginasDisponibles, true)) {
+    http_response_code(404);
+    exit('Página no encontrada.');
+}
+
+$esInicio = $paginaActual === 'inicio';
+
+$registroSuccess = $_SESSION['registro_success'] ?? null;
+unset($_SESSION['registro_success']);
+
+// Intentar consultar base de datos si existe conexión
+$articulos = [];
+$artistas = [];
+
+if (file_exists(__DIR__ . '/../config/conexion.php')) {
+    try {
+        require_once __DIR__ . '/../config/conexion.php';
+        if (isset($conexion)) {
+            $stmtArt = $conexion->query("SELECT * FROM articulos ORDER BY id ASC LIMIT 3");
+            $articulos = $stmtArt->fetchAll(PDO::FETCH_ASSOC);
+
+            $stmtArtis = $conexion->query("SELECT * FROM artistas ORDER BY id ASC LIMIT 3");
+            $artistas = $stmtArtis->fetchAll(PDO::FETCH_ASSOC);
+        }
+    } catch (Exception $e) {
+        // En caso de que aún no hayan importado las tablas, usamos los datos por defecto
+    }
+}
+
+// Datos por defecto (Figma Make - Pulso)
+if (empty($articulos)) {
+    $articulos = [
+        [
+            'numero' => '01',
+            'categoria' => 'CRÓNICA',
+            'tiempo_lectura' => '8 MIN',
+            'color_cabecera' => 'lime',
+            'titulo' => 'Bailar cuando todo arde',
+            'resumen' => 'De Iztapalapa a Ecatepec: espacios autogestivos donde bailar también es defender el derecho a la ciudad.'
+        ],
+        [
+            'numero' => '02',
+            'categoria' => 'POLÍTICA CULTURAL',
+            'tiempo_lectura' => '12 MIN',
+            'color_cabecera' => 'blue',
+            'titulo' => '¿Quién puede hacer ruido?',
+            'resumen' => 'Presupuesto, censura y acceso: la música independiente frente a las instituciones que deciden qué cultura importa.'
+        ],
+        [
+            'numero' => '03',
+            'categoria' => 'ESCENA',
+            'tiempo_lectura' => '6 MIN',
+            'color_cabecera' => 'coral',
+            'titulo' => 'El club de los que no piden permiso',
+            'resumen' => 'Monterrey, Guadalajara y Tijuana: nuevos foros y sellos que operan bajo sus propias reglas.'
+        ]
+    ];
+}
+
+if (empty($artistas)) {
+    $artistas = [
+        [
+            'numero' => '01',
+            'genero' => 'CORRIDOS TUMBADOS',
+            'origen' => 'SAN BERNARDINO, CALIFORNIA',
+            'nombre' => 'FUERZA REGIDA',
+            'enlace_texto' => 'EL NUEVO SONIDO DEL CORRIDO →',
+            'arte_tipo' => 'waves',
+            'imagen' => 'assets/img/fuerza-regida.png'
+        ],
+        [
+            'numero' => '02',
+            'genero' => 'NORTEÑO-BANDA',
+            'origen' => 'MAZATLÁN, SINALOA',
+            'nombre' => 'CALIBRE 50',
+            'enlace_texto' => 'CLÁSICOS QUE SIGUEN SONANDO →',
+            'arte_tipo' => 'stripes',
+            'imagen' => 'assets/img/calibre-50.png'
+        ],
+        [
+            'numero' => '03',
+            'genero' => 'MÚSICA MEXICANA',
+            'origen' => 'EDINBURG, TEXAS',
+            'nombre' => 'GRUPO FRONTERA',
+            'enlace_texto' => 'RITMOS QUE CRUZAN FRONTERAS →',
+            'arte_tipo' => 'radial',
+            'imagen' => 'assets/img/grupo-frontera.png'
+        ]
+    ];
+}
+
+$cancionesRecomendadas = [
+    [
+        'genero' => 'CORRIDOS TUMBADOS',
+        'cancion' => 'TQM',
+        'artista' => 'FUERZA REGIDA',
+        'imagen' => 'assets/img/recomendacion-fuerza-regida.png',
+        'clase_imagen' => 'recommendation-photo--portrait',
+        'descripcion' => 'Un sonido actual y enérgico para abrir tu lista de reproducción.',
+        'busqueda' => 'Fuerza Regida TQM'
+    ],
+    [
+        'genero' => 'CORRIDOS TUMBADOS',
+        'cancion' => 'Sabor Fresa',
+        'artista' => 'FUERZA REGIDA',
+        'imagen' => 'assets/img/cancion-sabor-fresa.png',
+        'clase_imagen' => 'recommendation-photo--portrait',
+        'descripcion' => 'Un corrido tumbado de ritmo pegajoso y sonido contemporáneo.',
+        'busqueda' => 'Fuerza Regida Sabor Fresa'
+    ],
+    [
+        'genero' => 'CORRIDOS TUMBADOS',
+        'cancion' => 'Harley Quinn',
+        'artista' => 'FUERZA REGIDA & MARSHMELLO',
+        'imagen' => 'assets/img/cancion-harley-quinn.png',
+        'clase_imagen' => 'recommendation-photo--portrait',
+        'descripcion' => 'Una colaboración de corridos tumbados con producción electrónica.',
+        'busqueda' => 'Fuerza Regida Marshmello Harley Quinn'
+    ],
+    [
+        'genero' => 'NORTEÑO-BANDA',
+        'cancion' => 'A la antigüita',
+        'artista' => 'CALIBRE 50',
+        'imagen' => 'assets/img/recomendacion-calibre-50.png',
+        'clase_imagen' => '',
+        'descripcion' => 'Ritmo alegre y sonido norteño-banda para cantar en grupo.',
+        'busqueda' => 'Calibre 50 A la antigüita'
+    ],
+    [
+        'genero' => 'NORTEÑO-BANDA',
+        'cancion' => 'Simplemente Gracias',
+        'artista' => 'CALIBRE 50',
+        'imagen' => 'assets/img/cancion-simplemente-gracias.png',
+        'clase_imagen' => '',
+        'descripcion' => 'Una canción romántica con el sonido característico de la banda.',
+        'busqueda' => 'Calibre 50 Simplemente Gracias'
+    ],
+    [
+        'genero' => 'NORTEÑO-BANDA',
+        'cancion' => 'Siempre Te Voy A Querer',
+        'artista' => 'CALIBRE 50',
+        'imagen' => 'assets/img/cancion-siempre-te-voy-a-querer.png',
+        'clase_imagen' => '',
+        'descripcion' => 'Una declaración de amor en clave norteño-banda.',
+        'busqueda' => 'Calibre 50 Siempre Te Voy A Querer'
+    ],
+    [
+        'genero' => 'CUMBIA NORTEÑA',
+        'cancion' => 'No Se Va',
+        'artista' => 'GRUPO FRONTERA',
+        'imagen' => 'assets/img/recomendacion-grupo-frontera.png',
+        'clase_imagen' => '',
+        'descripcion' => 'Una melodía romántica con ritmo suave y bailable.',
+        'busqueda' => 'Grupo Frontera No Se Va'
+    ],
+    [
+        'genero' => 'CUMBIA NORTEÑA',
+        'cancion' => 'Que Vuelvas',
+        'artista' => 'GRUPO FRONTERA & CARIN LEÓN',
+        'imagen' => 'assets/img/cancion-que-vuelvas.png',
+        'clase_imagen' => '',
+        'descripcion' => 'Una colaboración romántica que combina cumbia y música norteña.',
+        'busqueda' => 'Grupo Frontera Carin Leon Que Vuelvas'
+    ],
+    [
+        'genero' => 'CUMBIA NORTEÑA',
+        'cancion' => 'un x100to',
+        'artista' => 'GRUPO FRONTERA & BAD BUNNY',
+        'imagen' => 'assets/img/cancion-un-x100to.png',
+        'clase_imagen' => '',
+        'descripcion' => 'Una cumbia norteña con una colaboración de alcance internacional.',
+        'busqueda' => 'Grupo Frontera Bad Bunny un x100to'
+    ]
+];
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $esInicio ? 'PULSO. — Revista Musical Independiente' : htmlspecialchars($titulosPagina[$paginaActual], ENT_QUOTES, 'UTF-8') . ' — PULSO.' ?></title>
+    <link rel="stylesheet" href="assets/css/pulso.css">
+</head>
+<body>
+
+    <!-- 1. Ticker continuo superior -->
+    <div class="ticker-wrap">
+        <div class="ticker-content">
+            FRECUENCIAS AL MARGEN • MÚSICA, TERRITORIO Y PODER • SONIDOS FUERA DEL ALGORITMO • FRECUENCIAS AL MARGEN • MÚSICA, TERRITORIO Y PODER • SONIDOS FUERA DEL ALGORITMO • FRECUENCIAS AL MARGEN • MÚSICA, TERRITORIO Y PODER • 
+        </div>
+    </div>
+
+    <!-- 2. Encabezado / Navbar -->
+    <header class="main-header">
+        <div class="nav-container">
+            <a href="index.php" class="logo">PULSO.</a>
+            <ul class="nav-links" id="primaryNav">
+                <li><a href="index.php"<?= $esInicio ? ' aria-current="page"' : '' ?>>INICIO</a></li>
+                <li><a href="index.php?pagina=historias#historias"<?= $paginaActual === 'historias' ? ' aria-current="page"' : '' ?>>HISTORIAS</a></li>
+                <li><a href="index.php?pagina=artistas#radar"<?= $paginaActual === 'artistas' ? ' aria-current="page"' : '' ?>>ARTISTAS</a></li>
+                <li><a href="index.php?pagina=escucha#recomendaciones"<?= $paginaActual === 'escucha' ? ' aria-current="page"' : '' ?>>ESCUCHA</a></li>
+                <li><a href="index.php?pagina=suscribete#newsletter"<?= $paginaActual === 'suscribete' ? ' aria-current="page"' : '' ?>>SUSCRÍBETE</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-toggle" type="button" aria-label="Abrir o cerrar navegación" aria-expanded="false" aria-controls="primaryNav">
+                    <span aria-hidden="true">☰</span>
+                </button>
+                <?php if (isset($_SESSION['usuario_id'])): ?>
+                    <a href="views/dashboard.php" class="btn-nav-login">MI CUENTA</a>
+                <?php else: ?>
+                    <a href="views/login.php" class="btn-nav-login">INGRESAR</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </header>
+
+    <?php if (is_string($registroSuccess) && $registroSuccess !== ''): ?>
+        <div class="registration-notice" role="status">
+            <?= htmlspecialchars($registroSuccess, ENT_QUOTES, 'UTF-8') ?>
+        </div>
+    <?php endif; ?>
+
+    <main>
+        <?php if ($esInicio): ?>
+        <!-- 3. Hero / Portada (México Suena) -->
+        <section class="hero-section">
+            <div class="hero-left">
+                <div class="hero-tags">
+                    <span>PORTADA</span>
+                    <span>ED. 07 / MÉXICO</span>
+                </div>
+                <div class="hero-title">
+                    <span class="hero-title-sans">MÉXICO</span>
+                    <span class="hero-title-serif">SUENA</span>
+                </div>
+                <div class="hero-footer">
+                    <p class="hero-quote">“Lo que no se escucha también importa.”</p>
+                    <a href="#manifiesto" class="btn-circle-arrow" title="Ir al manifiesto">→</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-badge-neon">ESPECIAL MÉXICO</div>
+                <div class="hero-vinyl">
+                    <img class="hero-vinyl-record" src="assets/img/vinilo-pulso.png" alt="Disco de vinilo negro girando">
+                    <div class="hero-vinyl-label" aria-hidden="true">
+                        <strong>REVISTA</strong>
+                        <span>INDIE 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Manifiesto Editorial [ 01 ] -->
+        <section id="manifiesto" class="manifesto-section">
+            <div class="manifesto-container">
+                <div>
+                    <div class="manifesto-tag">[ 01 ] &nbsp; MANIFIESTO EDITORIAL</div>
+                    <h2 class="manifesto-title">ESCUCHAR<br>TAMBIÉN<br>ES TOMAR<br>POSTURA</h2>
+                </div>
+                <div>
+                    <p class="manifesto-desc">Una edición sobre bandas mexicanas que convierten el territorio, la memoria y la inconformidad en canciones que no caben en el algoritmo.</p>
+                    <a href="index.php?pagina=historias#historias" class="btn-editorial-arrow">LEER LA HISTORIA &nbsp; →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Sección Frecuencias "¿Qué te mueve?" -->
+        <section class="frequency-section">
+            <div class="frequency-tabs">
+                <button class="freq-tab active" data-id="01">01 — RABIA</button>
+                <button class="freq-tab" data-id="02">02 — MEMORIA</button>
+                <button class="freq-tab" data-id="03">03 — ESPERANZA</button>
+            </div>
+            <div class="frequency-grid">
+                <div>
+                    <div class="freq-tag">ELIGE UNA FRECUENCIA</div>
+                    <h2 class="freq-headline">¿QUÉ<br>TE<br><span class="accent-lime">MUEVE?</span></h2>
+                </div>
+                <div class="freq-quote-box">
+                    <span class="freq-quote-mark">“</span>
+                    <p class="freq-quote-text">El ruido aparece cuando la conversación dejó a demasiadas personas fuera.</p>
+                    <div class="freq-quote-foot">DERECHO A LA CIUDAD, VIOLENCIA Y ESPACIOS PARA EXISTIR.</div>
+                </div>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <!-- 6. Selección de la Redacción / Últimas Historias -->
+        <?php if ($paginaActual === 'historias'): ?>
+        <section id="historias" class="stories-section">
+            <div class="stories-header">
+                <div>
+                    <div class="stories-tag">SELECCIÓN DE LA REDACCIÓN</div>
+                    <h2 class="stories-main-title">ÚLTIMAS <span class="serif">HISTORIAS</span></h2>
+                </div>
+                <p class="stories-subtitle">Música, escenas y personas que se mueven lejos del centro.</p>
+            </div>
+
+            <div class="stories-grid">
+                <?php foreach ($articulos as $art): ?>
+                    <article class="story-card">
+                        <div class="card-top-bar <?= htmlspecialchars($art['color_cabecera']) ?>">
+                            <span><?= htmlspecialchars($art['categoria']) ?></span>
+                            <span><?= htmlspecialchars($art['tiempo_lectura']) ?></span>
+                        </div>
+                        <div class="card-visual-header <?= htmlspecialchars($art['color_cabecera']) ?>">
+                            <span class="card-num"><?= htmlspecialchars($art['numero']) ?></span>
+                            <div class="card-soundwaves">
+                                <span style="height: 30px;"></span>
+                                <span style="height: 55px;"></span>
+                                <span style="height: 70px;"></span>
+                                <span style="height: 45px;"></span>
+                                <span style="height: 60px;"></span>
+                                <span style="height: 25px;"></span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title"><?= htmlspecialchars($art['titulo']) ?></h3>
+                            <p class="card-excerpt"><?= htmlspecialchars($art['resumen']) ?></p>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <!-- 7. Radar Mexicano (Tres Bandas que Resisten) -->
+        <?php if ($paginaActual === 'artistas'): ?>
+        <section id="radar" class="radar-section">
+            <div class="radar-header">
+                <div>
+                    <div class="radar-tag">RADAR MEXICANO</div>
+                    <h2 class="radar-title">TRES BANDAS<br><span class="serif">QUE RESISTEN</span></h2>
+                </div>
+                <div class="radar-arrow">↘</div>
+            </div>
+
+            <div class="radar-grid">
+                <?php foreach ($artistas as $artista): ?>
+                    <div class="band-card">
+                        <div class="band-artwork">
+                            <div class="band-badges">
+                                <span class="badge-num"><?= htmlspecialchars($artista['numero']) ?></span>
+                                <span class="badge-mx">MX</span>
+                            </div>
+                            <img
+                                class="band-photo"
+                                src="<?= htmlspecialchars($artista['imagen'], ENT_QUOTES, 'UTF-8') ?>"
+                                alt="<?= htmlspecialchars('Integrantes de ' . $artista['nombre'], ENT_QUOTES, 'UTF-8') ?>"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="band-meta"><?= htmlspecialchars($artista['genero']) ?> / <?= htmlspecialchars($artista['origen']) ?></div>
+                        <h3 class="band-name"><?= htmlspecialchars($artista['nombre']) ?></h3>
+                        <a href="#radar" class="band-link"><?= htmlspecialchars($artista['enlace_texto']) ?></a>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <!-- 8. Recomendaciones musicales -->
+        <?php if ($paginaActual === 'escucha'): ?>
+        <section id="recomendaciones" class="recommendations-section">
+            <div class="recommendations-header">
+                <div>
+                    <div class="recommendations-tag">SELECCIÓN PULSO / 09</div>
+                    <h2 class="recommendations-title">PARA TU LISTA<br><span class="serif">ESTA SEMANA</span></h2>
+                </div>
+                <p class="recommendations-intro">Nueve canciones para descubrir sonidos actuales de Fuerza Regida, Calibre 50 y Grupo Frontera.</p>
+            </div>
+            <div class="recommendation-grid">
+                <?php foreach ($cancionesRecomendadas as $indice => $recomendacion): ?>
+                    <article class="recommendation-card">
+                        <div class="recommendation-artwork">
+                            <img
+                                class="recommendation-photo <?= htmlspecialchars($recomendacion['clase_imagen'], ENT_QUOTES, 'UTF-8') ?>"
+                                src="<?= htmlspecialchars($recomendacion['imagen'], ENT_QUOTES, 'UTF-8') ?>"
+                                alt="<?= htmlspecialchars($recomendacion['artista'], ENT_QUOTES, 'UTF-8') ?>"
+                                loading="lazy"
+                            >
+                            <span class="recommendation-number"><?= sprintf('%02d', $indice + 1) ?> / <?= htmlspecialchars($recomendacion['genero'], ENT_QUOTES, 'UTF-8') ?></span>
+                        </div>
+                        <div class="recommendation-content">
+                            <div class="recommendation-genre"><?= htmlspecialchars($recomendacion['genero'], ENT_QUOTES, 'UTF-8') ?></div>
+                            <h3 class="recommendation-track"><?= htmlspecialchars($recomendacion['cancion'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            <div class="recommendation-artist"><?= htmlspecialchars($recomendacion['artista'], ENT_QUOTES, 'UTF-8') ?></div>
+                            <p class="recommendation-note"><?= htmlspecialchars($recomendacion['descripcion'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <a class="recommendation-link" href="https://music.youtube.com/search?q=<?= rawurlencode($recomendacion['busqueda']) ?>" target="_blank" rel="noopener noreferrer">ESCUCHAR EN YOUTUBE MUSIC ↗</a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <!-- 9. Newsletter (Entra en frecuencia) -->
+        <?php if ($paginaActual === 'suscribete'): ?>
+        <section id="newsletter" class="newsletter-section">
+            <div class="newsletter-grid">
+                <div>
+                    <div class="nl-tag">CORREO SIN RELLENO</div>
+                    <h2 class="nl-title">ENTRA EN<br><span class="serif">FRECUENCIA</span></h2>
+                </div>
+                <div>
+                    <p class="nl-desc">Una selección semanal de canciones, historias y hallazgos. Directo a tu bandeja. Sin algoritmos.</p>
+                    <form id="newsletterForm">
+                        <label class="nl-input-label" for="nlEmail">TU CORREO ELECTRÓNICO</label>
+                        <div class="nl-input-group">
+                            <input type="email" id="nlEmail" class="nl-input" placeholder="nombre@correo.com" required>
+                            <button type="submit" class="nl-submit-btn">→</button>
+                        </div>
+                        <div class="nl-checkbox-wrapper">
+                            <input type="checkbox" id="nlTerms" required checked>
+                            <label for="nlTerms">Acepto que PULSO guarde mi correo para enviarme el boletín. Leí el <a href="index.php?pagina=privacidad#privacidad">Aviso de privacidad</a> y sé cómo retirar mi consentimiento.</label>
+                        </div>
+                        <p class="nl-disclaimer">Guardamos solo lo necesario. No vendemos datos ni creamos perfiles políticos.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <?php if ($paginaActual === 'terminos'): ?>
+        <section id="terminos" class="terms-section">
+            <div class="terms-container">
+                <div class="terms-heading">
+                    <div class="terms-kicker">PULSO / INFORMACIÓN LEGAL</div>
+                    <h1 class="terms-title">TÉRMINOS Y <span class="serif">CONDICIONES</span></h1>
+                    <p class="terms-intro">Estas condiciones describen las reglas básicas para navegar y utilizar la revista musical PULSO.</p>
+                    <div class="terms-draft-note" role="note">
+                        Borrador orientativo: antes de publicar, completa los datos entre corchetes y revisa las normas de tu país. Este texto no sustituye asesoría legal.
+                    </div>
+                    <p class="terms-updated">Última actualización: 27 de noviembre de 2026</p>
+                </div>
+
+                <div class="terms-content">
+                    <section>
+                        <h2>1. Aceptación y alcance</h2>
+                        <p>Al acceder a PULSO o crear una cuenta, aceptas estas condiciones. Si no estás de acuerdo, deja de utilizar el sitio. PULSO es una revista digital sobre música y cultura; sus artículos y recomendaciones tienen fines editoriales e informativos.</p>
+                    </section>
+                    <section>
+                        <h2>2. Uso adecuado del sitio</h2>
+                        <p>Te comprometes a utilizar el sitio de forma lícita y respetuosa. No intentes acceder sin autorización a cuentas o sistemas, interferir con el funcionamiento del sitio, introducir código malicioso ni suplantar a otras personas.</p>
+                    </section>
+                    <section>
+                        <h2>3. Cuentas de usuario</h2>
+                        <p>Al crear una cuenta, proporciona información correcta y mantén la confidencialidad de tus credenciales. Eres responsable de la actividad realizada desde tu cuenta y debes avisar al responsable del sitio si sospechas que alguien más la está utilizando. PULSO puede limitar el acceso cuando detecte un uso indebido o un riesgo para la seguridad.</p>
+                    </section>
+                    <section>
+                        <h2>4. Contenido y propiedad intelectual</h2>
+                        <p>Los textos, el diseño y la identidad de PULSO pertenecen a sus respectivos titulares y no pueden copiarse, publicarse o explotarse comercialmente sin autorización. Los nombres, logotipos, fotografías y artes de artistas o terceros pertenecen a sus propietarios; su aparición en la revista no implica afiliación ni respaldo.</p>
+                    </section>
+                    <section>
+                        <h2>5. Enlaces externos</h2>
+                        <p>El sitio puede enlazar a plataformas de terceros, como YouTube Music. Esos servicios tienen sus propias condiciones y políticas; PULSO no controla su disponibilidad, contenido ni tratamiento de datos.</p>
+                    </section>
+                    <section>
+                        <h2>6. Boletín y datos personales</h2>
+                        <p>El formulario del boletín solicita tu correo electrónico para gestionar la suscripción. El tratamiento de este dato y de la información asociada a una cuenta se explica en el <a href="index.php?pagina=privacidad#privacidad">Aviso de Privacidad de PULSO</a>.</p>
+                    </section>
+                    <section>
+                        <h2>7. Disponibilidad y cambios</h2>
+                        <p>PULSO puede corregir, actualizar o retirar contenido y modificar estas condiciones. La versión vigente se publicará en esta página con su fecha de actualización. Nada de lo indicado limita derechos que la ley aplicable no permita excluir.</p>
+                    </section>
+                    <section>
+                        <h2>8. Contacto y legislación aplicable</h2>
+                        <p>Responsable del sitio: [nombre completo o razón social]. Para consultas: [correo de contacto]. Estas condiciones se interpretarán conforme a las leyes de [país o territorio], sin afectar los derechos que te correspondan según la normativa aplicable.</p>
+                    </section>
+                </div>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <?php if ($paginaActual === 'privacidad'): ?>
+        <section id="privacidad" class="terms-section">
+            <div class="terms-container">
+                <div class="terms-heading">
+                    <div class="terms-kicker">PULSO / INFORMACIÓN LEGAL</div>
+                    <h1 class="terms-title">AVISO DE <span class="serif">PRIVACIDAD</span></h1>
+                    <p class="terms-intro">Aquí explicamos qué información puede tratar PULSO cuando creas una cuenta o te suscribes al boletín.</p>
+                    <div class="terms-draft-note" role="note">
+                        Borrador orientativo: completa los datos entre corchetes e identifica el proveedor de alojamiento antes de publicar. Revisa este aviso según las normas de tu país; no sustituye asesoría legal.
+                    </div>
+                    <p class="terms-updated">Última actualización: 27 de noviembre de 2026</p>
+                </div>
+
+                <div class="terms-content">
+                    <section>
+                        <h2>1. Responsable y contacto</h2>
+                        <p>El responsable del sitio y del tratamiento de datos es [nombre completo o razón social], con domicilio en [país o territorio]. Para consultas o solicitudes sobre tus datos, escribe a [correo de contacto].</p>
+                    </section>
+                    <section>
+                        <h2>2. Información que recopilamos</h2>
+                        <p>Al crear una cuenta, solicitamos nombre, correo electrónico y contraseña. La contraseña se guarda como un hash, no en texto legible. Si te suscribes al boletín, guardamos tu correo electrónico y la fecha de suscripción. El sitio también utiliza una sesión técnica para mantener el inicio de sesión.</p>
+                    </section>
+                    <section>
+                        <h2>3. Para qué usamos la información</h2>
+                        <p>Utilizamos estos datos para crear y administrar cuentas, permitir el inicio de sesión, gestionar las suscripciones al boletín y mantener la operación y seguridad del sitio. No solicitamos datos de pago en las funciones descritas en este sitio.</p>
+                    </section>
+                    <section>
+                        <h2>4. Conservación y solicitudes</h2>
+                        <p>La información de una cuenta o suscripción se conserva mientras sea necesaria para prestar esa función, salvo que solicites su eliminación o exista una obligación legal de conservarla. Puedes pedir la baja del boletín, actualizar tus datos o solicitar la eliminación de tu cuenta escribiendo a [correo de contacto].</p>
+                    </section>
+                    <section>
+                        <h2>5. Compartición y servicios externos</h2>
+                        <p>PULSO no vende tus datos personales. El proveedor de alojamiento y los servicios técnicos necesarios para operar el sitio podrían procesar información para prestar esos servicios; antes de publicar este aviso, identifica aquí al proveedor: [proveedor de alojamiento y ubicación]. Si sigues enlaces a servicios externos como YouTube Music, esos servicios aplican sus propias políticas.</p>
+                    </section>
+                    <section>
+                        <h2>6. Seguridad</h2>
+                        <p>Las contraseñas de las cuentas se procesan con hash. PULSO aplica medidas razonables para proteger la información, aunque ningún sistema conectado a Internet puede garantizar seguridad absoluta.</p>
+                    </section>
+                    <section>
+                        <h2>7. Tus derechos</h2>
+                        <p>Puedes solicitar acceso, corrección o eliminación de tus datos y ejercer los demás derechos que reconozca la ley de tu país. Para hacerlo, contacta a [correo de contacto]. También puedes acudir a la autoridad de protección de datos competente en tu jurisdicción.</p>
+                    </section>
+                    <section>
+                        <h2>8. Cambios a este aviso</h2>
+                        <p>Podemos actualizar este aviso cuando cambien el sitio, sus funciones o las normas aplicables. Publicaremos aquí la versión vigente y su fecha de actualización.</p>
+                    </section>
+                </div>
+            </div>
+        </section>
+        <?php endif; ?>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">PULSO.</div>
+                <div class="footer-tagline">Revista independiente de música y cultura.</div>
+            </div>
+            <div class="footer-links">
+                <a href="index.php?pagina=privacidad#privacidad"<?= $paginaActual === 'privacidad' ? ' aria-current="page"' : '' ?>>PRIVACIDAD</a>
+                <a href="index.php?pagina=terminos#terminos"<?= $paginaActual === 'terminos' ? ' aria-current="page"' : '' ?>>TÉRMINOS</a>
+                <a href="#">CONTACTO</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 PULSO EDITORIAL</span>
+            <span>PROYECTO FINAL PHP</span>
+        </div>
+    </footer>
+
+    <script src="assets/js/pulso.js"></script>
+</body>
+</html>
