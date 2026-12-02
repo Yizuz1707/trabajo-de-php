@@ -24,6 +24,13 @@ CREATE TABLE IF NOT EXISTS `visitas` (
         REFERENCES `usuarios` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS `intentos_login` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `clave` VARCHAR(64) NOT NULL,
+    `intentado_en` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_intentos_clave_fecha` (`clave`, `intentado_en`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- Insertar un usuario de prueba:
 -- Correo: admin@test.com
 -- Contraseña: admin123

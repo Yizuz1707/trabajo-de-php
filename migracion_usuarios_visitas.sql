@@ -20,3 +20,10 @@ CREATE TABLE IF NOT EXISTS `visitas` (
     CONSTRAINT `fk_visitas_usuario` FOREIGN KEY (`usuario_id`)
         REFERENCES `usuarios` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `intentos_login` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `clave` VARCHAR(64) NOT NULL,
+    `intentado_en` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_intentos_clave_fecha` (`clave`, `intentado_en`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

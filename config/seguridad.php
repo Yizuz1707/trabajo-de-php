@@ -1,5 +1,10 @@
 <?php
 
+if (is_file(__DIR__ . '/produccion.php')) {
+    @ini_set('display_errors', '0');
+    @ini_set('log_errors', '1');
+}
+
 /**
  * Inicia la sesión con una cookie endurecida.
  * Debe llamarse ANTES de session_start() y antes de enviar salida al navegador.

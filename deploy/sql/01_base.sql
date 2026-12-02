@@ -23,6 +23,13 @@ CREATE TABLE IF NOT EXISTS `visitas` (
         REFERENCES `usuarios` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `intentos_login` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `clave` VARCHAR(64) NOT NULL,
+    `intentado_en` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_intentos_clave_fecha` (`clave`, `intentado_en`)
+) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 -- Usuarios de prueba (cámbialos después de publicar):
 --   admin@test.com    / admin123
 --   cliente@test.com  / cliente123

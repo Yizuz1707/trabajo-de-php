@@ -4,6 +4,7 @@ iniciar_sesion();
 require_once __DIR__ . '/../config/conexion.php';
 require_once __DIR__ . '/../models/Visita.php';
 require_once __DIR__ . '/../models/Usuario.php';
+require_once __DIR__ . '/../models/IntentoLogin.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!validar_csrf()) {
@@ -19,12 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!is_array($registroIntentos) || ($ahora - (int) ($registroIntentos['first_at'] ?? 0)) > $ventanaSegundos) {
         $registroIntentos = ['count' => 0, 'first_at' => $ahora];
-    }
-
-    if ((int) ($registroIntentos['count'] ?? 0) >= $maxIntentos) {
-        $_SESSION['error'] = 'Demasiados intentos fallidos. Espera unos minutos antes de intentarlo de nuevo.';
-        header('Location: ../views/login.php');
-        exit;
     }
 
     $emailInput = $_POST['email'] ?? '';
@@ -44,13 +39,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    $ipCliente = IntentoLogin::obtenerIpCliente();
+
     try {
+        if ((int) ($registroIntentos['count'] ?? 0) >= $maxIntentos || IntentoLogin::estaBloqueado($ipCliente, $email)) {
+            $_SESSION['error'] = 'Demasiados intentos fallidos. Espera unos minutos antes de intentarlo de nuevo.';
+            header('Location: ../views/login.php');
+            exit;
+        }
+
         // Consultar el usuario por email usando la conexión segura (PDO + prepared statement)
         $usuario = Usuario::buscarPorEmail($email);
 
         // Verificar si existe y si la contraseña coincide con el hash
         if ($usuario && password_verify($password, $usuario['password'])) {
             Visita::registrar((int) $usuario['id'], $usuario['nombre'], $usuario['email']);
+            IntentoLogin::limpiar($ipCliente, $email);
             unset($_SESSION['login_attempts']);
 
             // Regenerar ID de sesión para prevenir Session Fixation
@@ -69,6 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $registroIntentos['count'] = (int) ($registroIntentos['count'] ?? 0) + 1;
             $_SESSION['login_attempts'] = $registroIntentos;
+            IntentoLogin::registrarFallo($ipCliente, $email);
             $_SESSION['error'] = 'Credenciales incorrectas. Verifica tu correo y contraseña.';
             header('Location: ../views/login.php');
             exit;

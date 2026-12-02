@@ -16,6 +16,7 @@ $csrfToken = csrf_token();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f4efe6">
     <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/app.js" defer></script>
     <title>PULSO. | Administración</title>
 </head>
 <body class="dashboard-page">
@@ -143,7 +144,7 @@ $csrfToken = csrf_token();
                                     </form>
                                 </td>
                                 <td data-label="Eliminar">
-                                    <form action="../controllers/admin_users.php" method="POST" onsubmit="return confirm('¿Eliminar esta cuenta de cliente?');">
+                                    <form action="../controllers/admin_users.php" method="POST" data-confirm="¿Eliminar esta cuenta de cliente?">
                                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                                         <input type="hidden" name="accion" value="eliminar">
                                         <input type="hidden" name="id" value="<?= (int) $usuario['id'] ?>">

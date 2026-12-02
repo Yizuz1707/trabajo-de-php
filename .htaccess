@@ -23,3 +23,12 @@ RewriteRule ^deploy/ - [R=404,L]
 
 # 5) El historial de Git nunca debe quedar expuesto.
 RewriteRule ^\.git/ - [R=404,L]
+
+# 6) Cabeceras de seguridad HTTP (si mod_headers está activo en Apache).
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; form-action 'self'; frame-ancestors 'self'; base-uri 'self'"
+</IfModule>
