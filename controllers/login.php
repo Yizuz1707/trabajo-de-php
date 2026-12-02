@@ -1,6 +1,6 @@
 <?php
-session_start();
 require_once __DIR__ . '/../config/seguridad.php';
+iniciar_sesion();
 require_once __DIR__ . '/../config/conexion.php';
 require_once __DIR__ . '/../models/Visita.php';
 require_once __DIR__ . '/../models/Usuario.php';
@@ -8,6 +8,21 @@ require_once __DIR__ . '/../models/Usuario.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!validar_csrf()) {
         $_SESSION['error'] = 'La solicitud expiró. Intenta iniciar sesión de nuevo.';
+        header('Location: ../views/login.php');
+        exit;
+    }
+
+    $ahora = time();
+    $ventanaSegundos = 600;
+    $maxIntentos = 5;
+    $registroIntentos = $_SESSION['login_attempts'] ?? ['count' => 0, 'first_at' => $ahora];
+
+    if (!is_array($registroIntentos) || ($ahora - (int) ($registroIntentos['first_at'] ?? 0)) > $ventanaSegundos) {
+        $registroIntentos = ['count' => 0, 'first_at' => $ahora];
+    }
+
+    if ((int) ($registroIntentos['count'] ?? 0) >= $maxIntentos) {
+        $_SESSION['error'] = 'Demasiados intentos fallidos. Espera unos minutos antes de intentarlo de nuevo.';
         header('Location: ../views/login.php');
         exit;
     }
@@ -36,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Verificar si existe y si la contraseña coincide con el hash
         if ($usuario && password_verify($password, $usuario['password'])) {
             Visita::registrar((int) $usuario['id'], $usuario['nombre'], $usuario['email']);
+            unset($_SESSION['login_attempts']);
 
             // Regenerar ID de sesión para prevenir Session Fixation
             session_regenerate_id(true);
@@ -51,6 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 : '../index.php'));
             exit;
         } else {
+            $registroIntentos['count'] = (int) ($registroIntentos['count'] ?? 0) + 1;
+            $_SESSION['login_attempts'] = $registroIntentos;
             $_SESSION['error'] = 'Credenciales incorrectas. Verifica tu correo y contraseña.';
             header('Location: ../views/login.php');
             exit;

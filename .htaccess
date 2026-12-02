@@ -1,0 +1,25 @@
+# ============================================================
+# Seguridad básica para publicar PULSO en hosting compartido
+# ============================================================
+
+# 1) Evitar que se liste el contenido de las carpetas.
+Options -Indexes
+
+RewriteEngine On
+
+# 2) Los script SQL contienen contraseñas y estructura: nadie puede descargarlos.
+RewriteRule ^(database|database_revista|migracion_usuarios_visitas|crear_usuario_bd)\.sql$ - [R=404,L]
+
+# 3) Archivos de diagnóstico/ayuda: solo se usan en local.
+RewriteRule ^verificar_conexion\.php$ - [R=404,L]
+RewriteRule ^GUIA_PUBLICACION\.md$ - [R=404,L]
+RewriteRule ^\.gitignore$ - [R=404,L]
+RewriteRule ^\.env$ - [R=404,L]
+
+# 4) Carpetas internas: el PHP las incluye por ruta de archivo, no por URL.
+RewriteRule ^config/ - [R=404,L]
+RewriteRule ^models/ - [R=404,L]
+RewriteRule ^deploy/ - [R=404,L]
+
+# 5) El historial de Git nunca debe quedar expuesto.
+RewriteRule ^\.git/ - [R=404,L]

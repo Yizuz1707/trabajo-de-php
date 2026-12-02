@@ -1,10 +1,16 @@
 <?php
-session_start();
 require_once __DIR__ . '/../config/seguridad.php';
+iniciar_sesion();
 require_once __DIR__ . '/../config/conexion.php';
 require_once __DIR__ . '/../models/Usuario.php';
 
-exigir_administrador();
+try {
+    exigir_administrador();
+} catch (Throwable $e) {
+    error_log('Error de conexión al verificar administrador: ' . $e->getMessage());
+    http_response_code(503);
+    exit('El servicio no está disponible en este momento. Intenta de nuevo más tarde.');
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: admin.php');
@@ -61,6 +67,9 @@ try {
         error_log('Error al administrar cliente: ' . $e->getMessage());
         $_SESSION['error'] = 'No se pudo completar el cambio. Intenta de nuevo más tarde.';
     }
+} catch (Throwable $e) {
+    error_log('Error inesperado al administrar cliente: ' . $e->getMessage());
+    $_SESSION['error'] = 'No se pudo completar el cambio. Intenta de nuevo más tarde.';
 }
 
 header('Location: admin.php');

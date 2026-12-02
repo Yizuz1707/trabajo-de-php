@@ -1158,6 +1158,26 @@ a:hover {
     color: rgba(255, 255, 255, 0.6);
 }
 
+.nl-feedback {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    border: 1px solid var(--color-black);
+    border-radius: 2px;
+}
+
+.nl-feedback.is-success {
+    background-color: var(--color-lime);
+    color: var(--color-black);
+}
+
+.nl-feedback.is-error {
+    background-color: var(--color-coral);
+    color: var(--color-white);
+}
+
 /* ==========================================================================
    10. TÉRMINOS Y CONDICIONES
    ========================================================================== */

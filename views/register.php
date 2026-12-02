@@ -1,6 +1,6 @@
 <?php
-session_start();
 require_once __DIR__ . '/../config/seguridad.php';
+iniciar_sesion();
 
 if (isset($_SESSION['usuario_id'])) {
     header('Location: ' . (($_SESSION['usuario_rol'] ?? '') === 'administrador'

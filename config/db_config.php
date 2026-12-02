@@ -6,7 +6,7 @@ if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) 
     exit('Acceso denegado.');
 }
 
-return [
+$cfg = [
     'host'     => getenv('DB_HOST')    ?: '127.0.0.1',
     'port'     => getenv('DB_PORT')    ?: '3306',
     'dbname'   => getenv('DB_NAME')    ?: 'sistema_login',
@@ -15,3 +15,14 @@ return [
     'password' => getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '',
     'charset'  => getenv('DB_CHARSET') ?: 'utf8mb4',
 ];
+
+// En el hosting se usa config/produccion.php (no versionado) con los datos reales.
+$produccion = __DIR__ . '/produccion.php';
+if (is_file($produccion)) {
+    $valores = require $produccion;
+    if (is_array($valores)) {
+        $cfg = array_merge($cfg, $valores);
+    }
+}
+
+return $cfg;

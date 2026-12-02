@@ -66,7 +66,7 @@ SET `genero` = 'NORTEÑO-BANDA',
 WHERE `numero` = '02';
 
 UPDATE `artistas`
-SET `genero` = 'MÚSICA MEXICANA',
+SET `genero` = 'CUMBIA NORTEÑA',
     `origen` = 'EDINBURG, TEXAS',
     `nombre` = 'GRUPO FRONTERA',
     `enlace_texto` = 'RITMOS QUE CRUZAN FRONTERAS →',
@@ -82,5 +82,5 @@ UNION ALL
 SELECT '02', 'NORTEÑO-BANDA', 'MAZATLÁN, SINALOA', 'CALIBRE 50', 'CLÁSICOS QUE SIGUEN SONANDO →', 'stripes', 'assets/img/calibre-50.png'
 WHERE NOT EXISTS (SELECT 1 FROM `artistas` WHERE `numero` = '02')
 UNION ALL
-SELECT '03', 'MÚSICA MEXICANA', 'EDINBURG, TEXAS', 'GRUPO FRONTERA', 'RITMOS QUE CRUZAN FRONTERAS →', 'radial', 'assets/img/grupo-frontera.png'
+SELECT '03', 'CUMBIA NORTEÑA', 'EDINBURG, TEXAS', 'GRUPO FRONTERA', 'RITMOS QUE CRUZAN FRONTERAS →', 'radial', 'assets/img/grupo-frontera.png'
 WHERE NOT EXISTS (SELECT 1 FROM `artistas` WHERE `numero` = '03');

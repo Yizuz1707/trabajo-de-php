@@ -1,6 +1,6 @@
 <?php
-session_start();
 require_once __DIR__ . '/../config/seguridad.php';
+iniciar_sesion();
 require_once __DIR__ . '/../config/conexion.php';
 require_once __DIR__ . '/../models/Usuario.php';
 

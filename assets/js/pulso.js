@@ -72,30 +72,61 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Suscripción al Boletín (Newsletter)
     const newsletterForm = document.getElementById('newsletterForm');
     if (newsletterForm) {
+        const feedback = document.getElementById('nlFeedback');
+        const submitBtn = newsletterForm.querySelector('.nl-submit-btn');
+
+        const mostrarFeedback = (mensaje, esError) => {
+            if (!feedback) return;
+            feedback.textContent = mensaje;
+            feedback.hidden = false;
+            feedback.classList.toggle('is-error', esError);
+            feedback.classList.toggle('is-success', !esError);
+            feedback.setAttribute('role', esError ? 'alert' : 'status');
+        };
+
         newsletterForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const emailInput = document.getElementById('nlEmail');
+            const termsInput = document.getElementById('nlTerms');
+            const csrfInput = document.getElementById('nlCsrfToken');
             const email = emailInput ? emailInput.value.trim() : '';
+            const csrfToken = csrfInput ? csrfInput.value : '';
 
-            if (!email) return;
+            if (!email) {
+                mostrarFeedback('Por favor ingresa un correo electrónico válido.', true);
+                return;
+            }
+
+            if (termsInput && !termsInput.checked) {
+                mostrarFeedback('Debes aceptar el aviso de privacidad para suscribirte.', true);
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
 
             try {
                 const response = await fetch('controllers/newsletter.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams({ email })
+                    body: new URLSearchParams({
+                        email,
+                        csrf_token: csrfToken,
+                        acepta_terminos: termsInput && termsInput.checked ? '1' : '0'
+                    })
                 });
                 const result = await response.json();
 
-                if (result.success) {
-                    alert('¡Gracias por entrar en frecuencia! Te has suscrito exitosamente.');
+                if (response.ok && result.success) {
+                    mostrarFeedback(result.message || '¡Gracias por entrar en frecuencia! Te has suscrito exitosamente.', false);
                     newsletterForm.reset();
                 } else {
-                    alert(result.message || 'Hubo un inconveniente al procesar tu suscripción.');
+                    mostrarFeedback(result.message || 'Hubo un inconveniente al procesar tu suscripción.', true);
                 }
             } catch (err) {
                 console.error('No se pudo confirmar la suscripción al boletín.', err);
-                alert('No se pudo confirmar la suscripción. Revisa tu conexión e inténtalo de nuevo.');
+                mostrarFeedback('No se pudo confirmar la suscripción. Revisa tu conexión e inténtalo de nuevo.', true);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
             }
         });
     }

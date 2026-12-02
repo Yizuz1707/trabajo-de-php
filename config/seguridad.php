@@ -1,5 +1,31 @@
 <?php
 
+/**
+ * Inicia la sesión con una cookie endurecida.
+ * Debe llamarse ANTES de session_start() y antes de enviar salida al navegador.
+ */
+function iniciar_sesion(): void
+{
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        return;
+    }
+
+    // En local (XAMPP, http) queda en false; con SSL en el hosting queda en true.
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
+
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'domain'   => '',
+        'secure'   => $https,
+        'httponly' => true,  // JavaScript no puede leer la cookie
+        'samesite' => 'Lax', // mitiga CSRF
+    ]);
+
+    session_start();
+}
+
 function csrf_token(): string
 {
     if (!isset($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {

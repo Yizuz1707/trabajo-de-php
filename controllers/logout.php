@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/../config/seguridad.php';
+iniciar_sesion();
+
 // Destruir todas las variables de sesión
 $_SESSION = [];
 

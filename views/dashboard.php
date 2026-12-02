@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../config/seguridad.php';
+iniciar_sesion();
 require_once __DIR__ . '/../config/conexion.php';
 require_once __DIR__ . '/../models/Usuario.php';
 
@@ -8,7 +9,13 @@ if (!isset($_SESSION['usuario_id'])) {
     exit;
 }
 
-$_SESSION['usuario_rol'] = Usuario::buscarRolPorId((int) $_SESSION['usuario_id']);
+try {
+    $_SESSION['usuario_rol'] = Usuario::buscarRolPorId((int) $_SESSION['usuario_id']);
+} catch (Throwable $e) {
+    error_log('Error al verificar rol en dashboard: ' . $e->getMessage());
+    http_response_code(503);
+    exit('Tu cuenta no está disponible en este momento. Intenta de nuevo más tarde.');
+}
 
 if ($_SESSION['usuario_rol'] === false) {
     $_SESSION = [];

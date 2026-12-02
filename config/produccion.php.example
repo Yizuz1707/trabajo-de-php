@@ -1,0 +1,14 @@
+<?php
+
+// Copia este archivo como produccion.php dentro de esta misma carpeta
+// y rellena los datos que te da tu hosting.
+// NO subas produccion.php a GitHub: está excluido por .gitignore.
+
+return [
+    'host'     => 'sqlXXX.infinityfree.com',
+    'port'     => '3306',
+    'dbname'   => 'if0_XXXXXXX_pulso',
+    'usuario'  => 'if0_XXXXXXX',
+    'password' => 'TU_CONTRASEÑA_DE_LA_BASE_DE_DATOS',
+    'charset'  => 'utf8mb4',
+];

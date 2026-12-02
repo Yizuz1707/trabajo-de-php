@@ -1,7 +1,12 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    header('Location: ../index.php');
+    exit;
 }
+
+require_once __DIR__ . '/../config/seguridad.php';
+iniciar_sesion();
+$csrfToken = csrf_token();
 
 $titulosPagina = [
     'historias' => 'Historias',
@@ -186,7 +191,7 @@ if (empty($artistas)) {
         ],
         [
             'numero' => '03',
-            'genero' => 'MÚSICA MEXICANA',
+            'genero' => 'CUMBIA NORTEÑA',
             'origen' => 'EDINBURG, TEXAS',
             'nombre' => 'GRUPO FRONTERA',
             'enlace_texto' => 'RITMOS QUE CRUZAN FRONTERAS →',
@@ -555,15 +560,17 @@ $cancionesRecomendadas = [
                 <div>
                     <p class="nl-desc">Una selección semanal de canciones, historias y hallazgos. Directo a tu bandeja. Sin algoritmos.</p>
                     <form id="newsletterForm">
+                        <input type="hidden" name="csrf_token" id="nlCsrfToken" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                         <label class="nl-input-label" for="nlEmail">TU CORREO ELECTRÓNICO</label>
                         <div class="nl-input-group">
-                            <input type="email" id="nlEmail" class="nl-input" placeholder="nombre@correo.com" required>
-                            <button type="submit" class="nl-submit-btn">→</button>
+                            <input type="email" id="nlEmail" class="nl-input" maxlength="150" placeholder="nombre@correo.com" required>
+                            <button type="submit" class="nl-submit-btn" aria-label="Enviar suscripción">→</button>
                         </div>
                         <div class="nl-checkbox-wrapper">
-                            <input type="checkbox" id="nlTerms" required checked>
+                            <input type="checkbox" id="nlTerms" required>
                             <label for="nlTerms">Acepto que PULSO guarde mi correo para enviarme el boletín. Leí el <a href="index.php?pagina=privacidad#privacidad">Aviso de privacidad</a> y sé cómo retirar mi consentimiento.</label>
                         </div>
+                        <p class="nl-feedback" id="nlFeedback" role="status" aria-live="polite" hidden></p>
                         <p class="nl-disclaimer">Guardamos solo lo necesario. No vendemos datos ni creamos perfiles políticos.</p>
                     </form>
                 </div>
@@ -684,7 +691,7 @@ $cancionesRecomendadas = [
             <div class="footer-links">
                 <a href="index.php?pagina=privacidad#privacidad"<?= $paginaActual === 'privacidad' ? ' aria-current="page"' : '' ?>>PRIVACIDAD</a>
                 <a href="index.php?pagina=terminos#terminos"<?= $paginaActual === 'terminos' ? ' aria-current="page"' : '' ?>>TÉRMINOS</a>
-                <a href="#">CONTACTO</a>
+                <a href="index.php?pagina=suscribete#newsletter">CONTACTO</a>
             </div>
         </div>
         <div class="footer-bottom">
