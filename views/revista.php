@@ -9,7 +9,8 @@ $titulosPagina = [
     'escucha' => 'Escucha',
     'suscribete' => 'Suscríbete',
     'terminos' => 'Términos y condiciones',
-    'privacidad' => 'Aviso de privacidad'
+    'privacidad' => 'Aviso de privacidad',
+    'artista' => 'Artista'
 ];
 $paginasDisponibles = array_keys($titulosPagina);
 $paginaActual = $_GET['pagina'] ?? 'inicio';
@@ -20,6 +21,96 @@ if (!is_string($paginaActual) || $paginaActual !== 'inicio' && !in_array($pagina
 }
 
 $esInicio = $paginaActual === 'inicio';
+$perfilesArtistas = [
+    'fuerza-regida' => [
+        'nombre' => 'FUERZA REGIDA',
+        'genero' => 'CORRIDOS TUMBADOS',
+        'origen' => 'SAN BERNARDINO, CALIFORNIA',
+        'imagen' => 'assets/img/fuerza-regida.png',
+        'descripcion' => 'Su propuesta mezcla elementos del regional mexicano y sonidos urbanos. En sus corridos aparecen historias de ambición, vida cotidiana e identidad.',
+        'temas' => [
+            [
+                'titulo' => 'Identidad y pertenencia',
+                'descripcion' => 'Referencias a sus raíces y a la experiencia de la comunidad mexicana en Estados Unidos.',
+                'artistas' => ['Eslabón Armado', 'Xavi', 'DannyLux']
+            ],
+            [
+                'titulo' => 'Aspiraciones y vida cotidiana',
+                'descripcion' => 'Relatos sobre metas, trabajo, amistades y las decisiones que marcan el camino.',
+                'artistas' => ['Natanael Cano', 'Junior H', 'Gabito Ballesteros']
+            ],
+            [
+                'titulo' => 'Corridos con sonido urbano',
+                'descripcion' => 'Instrumentación y narrativas del corrido se encuentran con una producción contemporánea.',
+                'artistas' => ['Peso Pluma', 'Natanael Cano', 'Tito Double P']
+            ]
+        ]
+    ],
+    'calibre-50' => [
+        'nombre' => 'CALIBRE 50',
+        'genero' => 'NORTEÑO-BANDA',
+        'origen' => 'MAZATLÁN, SINALOA',
+        'imagen' => 'assets/img/calibre-50.png',
+        'descripcion' => 'Su música combina el sonido norteño-banda con letras directas y melodías pensadas para cantar en grupo.',
+        'temas' => [
+            [
+                'titulo' => 'Amor y desamor',
+                'descripcion' => 'Relatos de enamoramiento, despedidas y reconciliaciones que conectan con experiencias personales.',
+                'artistas' => ['Banda MS', 'Edén Muñoz', 'La Arrolladora Banda El Limón']
+            ],
+            [
+                'titulo' => 'Historias de vida',
+                'descripcion' => 'Canciones que narran decisiones, retos y momentos cotidianos con un lenguaje cercano.',
+                'artistas' => ['Los Dos Carnales', 'El Fantasma', 'Los Cardenales de Nuevo León']
+            ],
+            [
+                'titulo' => 'Tradición regional',
+                'descripcion' => 'El acordeón y los metales acompañan una propuesta arraigada en los sonidos del noroeste de México.',
+                'artistas' => ['Banda El Recodo', 'La Adictiva', 'El Coyote y su Banda Tierra Santa']
+            ]
+        ]
+    ],
+    'grupo-frontera' => [
+        'nombre' => 'GRUPO FRONTERA',
+        'genero' => 'CUMBIA NORTEÑA',
+        'origen' => 'EDINBURG, TEXAS',
+        'imagen' => 'assets/img/grupo-frontera.png',
+        'descripcion' => 'El grupo cruza la cumbia y la música norteña en canciones bailables, con una sensibilidad marcada por la vida entre culturas.',
+        'temas' => [
+            [
+                'titulo' => 'Amor y nostalgia',
+                'descripcion' => 'Letras sobre extrañar a alguien, las rupturas y el deseo de recuperar una relación.',
+                'artistas' => ['Carin León', 'Edén Muñoz', 'Christian Nodal']
+            ],
+            [
+                'titulo' => 'Raíces y frontera',
+                'descripcion' => 'Su sonido refleja el intercambio cultural y musical entre el norte de México y el sur de Texas.',
+                'artistas' => ['Intocable', 'La Mafia', 'Duelo']
+            ],
+            [
+                'titulo' => 'Cumbia para compartir',
+                'descripcion' => 'Ritmos accesibles y bailables que convierten historias sentimentales en momentos colectivos.',
+                'artistas' => ['Los Ángeles Azules', 'Grupo Cañaveral', 'Kumbia Kings']
+            ]
+        ]
+    ]
+];
+$slugsArtistasPorNombre = [
+    'FUERZA REGIDA' => 'fuerza-regida',
+    'CALIBRE 50' => 'calibre-50',
+    'GRUPO FRONTERA' => 'grupo-frontera'
+];
+$artistaSeleccionado = null;
+
+if ($paginaActual === 'artista') {
+    $slugArtista = $_GET['artista'] ?? null;
+    if (is_string($slugArtista) && isset($perfilesArtistas[$slugArtista])) {
+        $artistaSeleccionado = $perfilesArtistas[$slugArtista];
+    } else {
+        http_response_code(404);
+        exit('Artista no encontrado.');
+    }
+}
 
 $registroSuccess = $_SESSION['registro_success'] ?? null;
 unset($_SESSION['registro_success']);
@@ -194,7 +285,7 @@ $cancionesRecomendadas = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $esInicio ? 'PULSO. — Revista Musical Independiente' : htmlspecialchars($titulosPagina[$paginaActual], ENT_QUOTES, 'UTF-8') . ' — PULSO.' ?></title>
+    <title><?= $esInicio ? 'PULSO. — Revista Musical Independiente' : htmlspecialchars($artistaSeleccionado['nombre'] ?? $titulosPagina[$paginaActual], ENT_QUOTES, 'UTF-8') . ' — PULSO.' ?></title>
     <link rel="stylesheet" href="assets/css/pulso.css">
 </head>
 <body>
@@ -368,9 +459,52 @@ $cancionesRecomendadas = [
                         </div>
                         <div class="band-meta"><?= htmlspecialchars($artista['genero']) ?> / <?= htmlspecialchars($artista['origen']) ?></div>
                         <h3 class="band-name"><?= htmlspecialchars($artista['nombre']) ?></h3>
-                        <a href="#radar" class="band-link"><?= htmlspecialchars($artista['enlace_texto']) ?></a>
+                        <?php $slugArtista = $slugsArtistasPorNombre[$artista['nombre']] ?? null; ?>
+                        <?php if ($slugArtista !== null): ?>
+                            <a href="index.php?pagina=artista&amp;artista=<?= rawurlencode($slugArtista) ?>" class="band-link" target="_blank" rel="noopener noreferrer" aria-label="Ver los temas musicales de <?= htmlspecialchars($artista['nombre'], ENT_QUOTES, 'UTF-8') ?> en una nueva pestaña">EXPLORAR SU SONIDO ↗</a>
+                        <?php else: ?>
+                            <span class="band-link"><?= htmlspecialchars($artista['enlace_texto']) ?></span>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <?php if ($paginaActual === 'artista' && $artistaSeleccionado !== null): ?>
+        <section class="artist-profile-section">
+            <div class="artist-profile-container">
+                <a class="artist-profile-back" href="index.php?pagina=artistas#radar">← VOLVER A ARTISTAS</a>
+                <div class="artist-profile-grid">
+                    <div class="artist-profile-copy">
+                        <div class="artist-profile-kicker">TEMA SELECCIONADO / <?= htmlspecialchars($artistaSeleccionado['nombre'], ENT_QUOTES, 'UTF-8') ?></div>
+                        <div class="artist-profile-meta"><?= htmlspecialchars($artistaSeleccionado['genero'], ENT_QUOTES, 'UTF-8') ?> / <?= htmlspecialchars($artistaSeleccionado['origen'], ENT_QUOTES, 'UTF-8') ?></div>
+                        <h1 class="artist-profile-title"><?= htmlspecialchars($artistaSeleccionado['nombre'], ENT_QUOTES, 'UTF-8') ?></h1>
+                        <p class="artist-profile-description"><?= htmlspecialchars($artistaSeleccionado['descripcion'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <h2 class="artist-themes-title">TEMAS QUE ENCONTRARÁS EN SU MÚSICA</h2>
+                        <p class="artist-theme-note">Artistas sugeridos por afinidad musical o temática. No implica colaboraciones ni afiliación.</p>
+                        <div class="artist-themes-list">
+                            <?php foreach ($artistaSeleccionado['temas'] as $indice => $tema): ?>
+                                <article class="artist-theme-card">
+                                    <span class="artist-theme-number"><?= sprintf('%02d', $indice + 1) ?></span>
+                                    <div>
+                                        <h3><?= htmlspecialchars($tema['titulo'], ENT_QUOTES, 'UTF-8') ?></h3>
+                                        <p><?= htmlspecialchars($tema['descripcion'], ENT_QUOTES, 'UTF-8') ?></p>
+                                        <div class="artist-related-links" aria-label="Artistas relacionados con <?= htmlspecialchars($tema['titulo'], ENT_QUOTES, 'UTF-8') ?>">
+                                            <?php foreach ($tema['artistas'] as $artistaRelacionado): ?>
+                                                <a href="https://music.youtube.com/search?q=<?= rawurlencode($artistaRelacionado) ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($artistaRelacionado, ENT_QUOTES, 'UTF-8') ?> ↗</a>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                    <div class="artist-profile-artwork">
+                        <img src="<?= htmlspecialchars($artistaSeleccionado['imagen'], ENT_QUOTES, 'UTF-8') ?>" alt="Imagen de <?= htmlspecialchars($artistaSeleccionado['nombre'], ENT_QUOTES, 'UTF-8') ?>">
+                        <span>PULSO / RADAR MEXICANO</span>
+                    </div>
+                </div>
             </div>
         </section>
         <?php endif; ?>

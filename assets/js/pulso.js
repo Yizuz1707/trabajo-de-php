@@ -94,8 +94,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     alert(result.message || 'Hubo un inconveniente al procesar tu suscripción.');
                 }
             } catch (err) {
-                alert('¡Gracias por suscribirte al boletín de PULSO!');
-                newsletterForm.reset();
+                console.error('No se pudo confirmar la suscripción al boletín.', err);
+                alert('No se pudo confirmar la suscripción. Revisa tu conexión e inténtalo de nuevo.');
             }
         });
     }

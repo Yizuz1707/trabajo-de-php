@@ -1,5 +1,5 @@
 <?php
-if (!isset($usuarios, $visitas, $totalClientes, $totalVisitas)) {
+if (!isset($usuarios, $visitas, $totalClientes, $totalVisitas, $suscriptoresBoletin, $totalSuscriptores, $suscriptoresRecientes)) {
     http_response_code(404);
     exit;
 }
@@ -48,6 +48,44 @@ $csrfToken = csrf_token();
                 <span>Inicios de sesión registrados</span>
                 <strong><?= $totalVisitas ?></strong>
             </article>
+            <article class="stat-card">
+                <span>Suscriptores al boletín</span>
+                <strong><?= $totalSuscriptores ?></strong>
+            </article>
+        </section>
+
+        <section class="admin-section" id="suscriptores">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BOLETÍN PULSO</p>
+                    <h2>Suscripciones</h2>
+                </div>
+                <span class="subscription-notice" role="status">
+                    <?= $suscriptoresRecientes ?> nuevas en los últimos 7 días
+                </span>
+            </div>
+
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr><th>Correo electrónico</th><th>Fecha de suscripción</th></tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($suscriptoresBoletin as $suscriptor): ?>
+                        <tr>
+                            <td data-label="Correo electrónico"><?= htmlspecialchars($suscriptor['email'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td data-label="Fecha de suscripción"><?= htmlspecialchars(date('d/m/Y H:i', strtotime($suscriptor['fecha_suscripcion'])), ENT_QUOTES, 'UTF-8') ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    <?php if (!$suscriptoresBoletin): ?>
+                        <tr><td colspan="2" class="empty-state">Todavía no hay suscripciones al boletín.</td></tr>
+                    <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php if ($totalSuscriptores > count($suscriptoresBoletin)): ?>
+                <p class="table-footnote">Se muestran las 100 suscripciones más recientes de <?= $totalSuscriptores ?>.</p>
+            <?php endif; ?>
         </section>
 
         <section class="admin-section">
