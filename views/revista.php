@@ -585,10 +585,7 @@ $cancionesRecomendadas = [
                     <div class="terms-kicker">PULSO / INFORMACIÓN LEGAL</div>
                     <h1 class="terms-title">TÉRMINOS Y <span class="serif">CONDICIONES</span></h1>
                     <p class="terms-intro">Estas condiciones describen las reglas básicas para navegar y utilizar la revista musical PULSO.</p>
-                    <div class="terms-draft-note" role="note">
-                        Borrador orientativo: antes de publicar, completa los datos entre corchetes y revisa las normas de tu país. Este texto no sustituye asesoría legal.
-                    </div>
-                    <p class="terms-updated">Última actualización: 27 de noviembre de 2026</p>
+                    <p class="terms-updated">Última actualización: 2 de diciembre de 2026</p>
                 </div>
 
                 <div class="terms-content">
@@ -622,7 +619,7 @@ $cancionesRecomendadas = [
                     </section>
                     <section>
                         <h2>8. Contacto y legislación aplicable</h2>
-                        <p>Responsable del sitio: [nombre completo o razón social]. Para consultas: [correo de contacto]. Estas condiciones se interpretarán conforme a las leyes de [país o territorio], sin afectar los derechos que te correspondan según la normativa aplicable.</p>
+                        <p>Responsable del sitio: yizuz_luna. Para consultas: <a href="mailto:luna1707jesus@gmail.com">luna1707jesus@gmail.com</a>. Estas condiciones se interpretarán conforme a las leyes de Colombia, sin afectar los derechos que te correspondan según la normativa aplicable.</p>
                     </section>
                 </div>
             </div>
@@ -636,16 +633,13 @@ $cancionesRecomendadas = [
                     <div class="terms-kicker">PULSO / INFORMACIÓN LEGAL</div>
                     <h1 class="terms-title">AVISO DE <span class="serif">PRIVACIDAD</span></h1>
                     <p class="terms-intro">Aquí explicamos qué información puede tratar PULSO cuando creas una cuenta o te suscribes al boletín.</p>
-                    <div class="terms-draft-note" role="note">
-                        Borrador orientativo: completa los datos entre corchetes e identifica el proveedor de alojamiento antes de publicar. Revisa este aviso según las normas de tu país; no sustituye asesoría legal.
-                    </div>
-                    <p class="terms-updated">Última actualización: 27 de noviembre de 2026</p>
+                    <p class="terms-updated">Última actualización: 2 de diciembre de 2026</p>
                 </div>
 
                 <div class="terms-content">
                     <section>
                         <h2>1. Responsable y contacto</h2>
-                        <p>El responsable del sitio y del tratamiento de datos es [nombre completo o razón social], con domicilio en [país o territorio]. Para consultas o solicitudes sobre tus datos, escribe a [correo de contacto].</p>
+                        <p>El responsable del sitio y del tratamiento de datos es yizuz_luna, con domicilio en Colombia. Para consultas o solicitudes sobre tus datos, escribe a <a href="mailto:luna1707jesus@gmail.com">luna1707jesus@gmail.com</a>.</p>
                     </section>
                     <section>
                         <h2>2. Información que recopilamos</h2>
@@ -657,11 +651,11 @@ $cancionesRecomendadas = [
                     </section>
                     <section>
                         <h2>4. Conservación y solicitudes</h2>
-                        <p>La información de una cuenta o suscripción se conserva mientras sea necesaria para prestar esa función, salvo que solicites su eliminación o exista una obligación legal de conservarla. Puedes pedir la baja del boletín, actualizar tus datos o solicitar la eliminación de tu cuenta escribiendo a [correo de contacto].</p>
+                        <p>La información de una cuenta o suscripción se conserva mientras sea necesaria para prestar esa función, salvo que solicites su eliminación o exista una obligación legal de conservarla. Puedes pedir la baja del boletín, actualizar tus datos o solicitar la eliminación de tu cuenta escribiendo a <a href="mailto:luna1707jesus@gmail.com">luna1707jesus@gmail.com</a>.</p>
                     </section>
                     <section>
                         <h2>5. Compartición y servicios externos</h2>
-                        <p>PULSO no vende tus datos personales. El proveedor de alojamiento y los servicios técnicos necesarios para operar el sitio podrían procesar información para prestar esos servicios; antes de publicar este aviso, identifica aquí al proveedor: [proveedor de alojamiento y ubicación]. Si sigues enlaces a servicios externos como YouTube Music, esos servicios aplican sus propias políticas.</p>
+                        <p>PULSO no vende tus datos personales. El proveedor de alojamiento y los servicios técnicos necesarios para operar el sitio pueden procesar información para prestar esos servicios; este sitio se aloja en InfinityFree. Si sigues enlaces a servicios externos como YouTube Music, esos servicios aplican sus propias políticas.</p>
                     </section>
                     <section>
                         <h2>6. Seguridad</h2>
@@ -669,7 +663,7 @@ $cancionesRecomendadas = [
                     </section>
                     <section>
                         <h2>7. Tus derechos</h2>
-                        <p>Puedes solicitar acceso, corrección o eliminación de tus datos y ejercer los demás derechos que reconozca la ley de tu país. Para hacerlo, contacta a [correo de contacto]. También puedes acudir a la autoridad de protección de datos competente en tu jurisdicción.</p>
+                        <p>Puedes solicitar acceso, corrección o eliminación de tus datos y ejercer los demás derechos que reconozca la ley de tu país. Para hacerlo, contacta a <a href="mailto:luna1707jesus@gmail.com">luna1707jesus@gmail.com</a>. También puedes acudir a la autoridad de protección de datos competente en tu jurisdicción.</p>
                     </section>
                     <section>
                         <h2>8. Cambios a este aviso</h2>
@@ -691,7 +685,7 @@ $cancionesRecomendadas = [
             <div class="footer-links">
                 <a href="index.php?pagina=privacidad#privacidad"<?= $paginaActual === 'privacidad' ? ' aria-current="page"' : '' ?>>PRIVACIDAD</a>
                 <a href="index.php?pagina=terminos#terminos"<?= $paginaActual === 'terminos' ? ' aria-current="page"' : '' ?>>TÉRMINOS</a>
-                <a href="index.php?pagina=suscribete#newsletter">CONTACTO</a>
+                <a href="mailto:luna1707jesus@gmail.com">CONTACTO</a>
             </div>
         </div>
         <div class="footer-bottom">
