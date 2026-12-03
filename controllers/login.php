@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $email = trim($emailInput);
+    $email = strtolower(trim($emailInput));
 
     if ($email === '' || $password === '') {
         $_SESSION['error'] = 'Por favor, completa todos los campos.';

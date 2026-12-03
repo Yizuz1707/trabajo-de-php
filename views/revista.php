@@ -358,24 +358,24 @@ if (($_SESSION['usuario_rol'] ?? '') === 'cliente' && isset($_SESSION['usuario_i
             <div class="stories-grid">
                 <?php foreach ($articulos as $art): ?>
                     <article class="story-card">
-                        <div class="card-top-bar <?= htmlspecialchars($art['color_cabecera']) ?>">
-                            <span><?= htmlspecialchars($art['categoria']) ?></span>
-                            <span><?= htmlspecialchars($art['tiempo_lectura']) ?></span>
+                        <div class="card-top-bar <?= htmlspecialchars($art['color_cabecera'], ENT_QUOTES, 'UTF-8') ?>">
+                            <span><?= htmlspecialchars($art['categoria'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <span><?= htmlspecialchars($art['tiempo_lectura'], ENT_QUOTES, 'UTF-8') ?></span>
                         </div>
-                        <div class="card-visual-header <?= htmlspecialchars($art['color_cabecera']) ?>">
-                            <span class="card-num"><?= htmlspecialchars($art['numero']) ?></span>
+                        <div class="card-visual-header <?= htmlspecialchars($art['color_cabecera'], ENT_QUOTES, 'UTF-8') ?>">
+                            <span class="card-num"><?= htmlspecialchars($art['numero'], ENT_QUOTES, 'UTF-8') ?></span>
                             <div class="card-soundwaves">
-                                <span style="height: 30px;"></span>
-                                <span style="height: 55px;"></span>
-                                <span style="height: 70px;"></span>
-                                <span style="height: 45px;"></span>
-                                <span style="height: 60px;"></span>
-                                <span style="height: 25px;"></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
                             </div>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title"><?= htmlspecialchars($art['titulo']) ?></h3>
-                            <p class="card-excerpt"><?= htmlspecialchars($art['resumen']) ?></p>
+                            <h3 class="card-title"><?= htmlspecialchars($art['titulo'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            <p class="card-excerpt"><?= htmlspecialchars($art['resumen'], ENT_QUOTES, 'UTF-8') ?></p>
                             <?php if (($_SESSION['usuario_rol'] ?? '') === 'cliente'): ?>
                                 <?php
                                 $claveHistoria = is_numeric($art['id'] ?? null)
@@ -419,7 +419,7 @@ if (($_SESSION['usuario_rol'] ?? '') === 'cliente' && isset($_SESSION['usuario_i
                     <div class="band-card">
                         <div class="band-artwork">
                             <div class="band-badges">
-                                <span class="badge-num"><?= htmlspecialchars($artista['numero']) ?></span>
+                                <span class="badge-num"><?= htmlspecialchars($artista['numero'], ENT_QUOTES, 'UTF-8') ?></span>
                                 <span class="badge-mx">MX</span>
                             </div>
                             <img
@@ -429,13 +429,13 @@ if (($_SESSION['usuario_rol'] ?? '') === 'cliente' && isset($_SESSION['usuario_i
                                 loading="lazy"
                             >
                         </div>
-                        <div class="band-meta"><?= htmlspecialchars($artista['genero']) ?> / <?= htmlspecialchars($artista['origen']) ?></div>
-                        <h3 class="band-name"><?= htmlspecialchars($artista['nombre']) ?></h3>
+                        <div class="band-meta"><?= htmlspecialchars($artista['genero'], ENT_QUOTES, 'UTF-8') ?> / <?= htmlspecialchars($artista['origen'], ENT_QUOTES, 'UTF-8') ?></div>
+                        <h3 class="band-name"><?= htmlspecialchars($artista['nombre'], ENT_QUOTES, 'UTF-8') ?></h3>
                         <?php $slugArtista = $slugsArtistasPorNombre[$artista['nombre']] ?? null; ?>
                         <?php if ($slugArtista !== null): ?>
                             <a href="index.php?pagina=artista&amp;artista=<?= rawurlencode($slugArtista) ?>" class="band-link" target="_blank" rel="noopener noreferrer" aria-label="Ver los temas musicales de <?= htmlspecialchars($artista['nombre'], ENT_QUOTES, 'UTF-8') ?> en una nueva pestaña">EXPLORAR SU SONIDO ↗</a>
                         <?php else: ?>
-                            <span class="band-link"><?= htmlspecialchars($artista['enlace_texto']) ?></span>
+                            <span class="band-link"><?= htmlspecialchars($artista['enlace_texto'], ENT_QUOTES, 'UTF-8') ?></span>
                         <?php endif; ?>
                     </div>
                 <?php endforeach; ?>

@@ -39,6 +39,14 @@ CREATE TABLE IF NOT EXISTS `boletin_suscriptores` (
     `fecha_suscripcion` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Control de suscripciones al boletín por IP (anti spam).
+CREATE TABLE IF NOT EXISTS `boletin_intentos` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `ip` VARCHAR(45) NOT NULL,
+    `creado_en` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_boletin_intentos_ip_fecha` (`ip`, `creado_en`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE IF NOT EXISTS `preferencias_cliente` (
     `usuario_id` INT NOT NULL,
     `tipo` ENUM('artista', 'genero') NOT NULL,

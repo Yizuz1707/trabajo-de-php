@@ -4,6 +4,7 @@ header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/../config/seguridad.php';
 iniciar_sesion();
 require_once __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../models/IntentoBoletin.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -35,8 +36,29 @@ if ($email === '' || strlen($email) > 150 || !filter_var($email, FILTER_VALIDATE
 
 try {
     $pdo = Database::getConexion();
+    $ipCliente = IntentoBoletin::obtenerIpCliente();
+
+    // Espera corta en la misma sesión (evita dobles clics y envíos seguidos).
+    $espera = IntentoBoletin::esperaSesion();
+    if ($espera > 0) {
+        header('Retry-After: ' . $espera);
+        http_response_code(429);
+        echo json_encode(['success' => false, 'message' => 'Espera unos segundos antes de volver a enviar el formulario.']);
+        exit;
+    }
+
+    // Límite por IP: frena el spam de suscripciones falsas.
+    if (IntentoBoletin::estaLimitado($ipCliente)) {
+        header('Retry-After: 3600');
+        http_response_code(429);
+        echo json_encode(['success' => false, 'message' => 'Se alcanzó el límite de suscripciones desde esta conexión. Intenta más tarde.']);
+        exit;
+    }
+
     $stmt = $pdo->prepare('INSERT INTO boletin_suscriptores (email) VALUES (:email) ON DUPLICATE KEY UPDATE email = email');
     $stmt->execute([':email' => $email]);
+
+    IntentoBoletin::registrarExito($ipCliente);
 
     echo json_encode(['success' => true, 'message' => '¡Gracias por entrar en frecuencia! Tu suscripción quedó registrada.']);
 } catch (RuntimeException $e) {

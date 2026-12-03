@@ -23,17 +23,18 @@ CREATE TABLE IF NOT EXISTS `visitas` (
         REFERENCES `usuarios` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `intentos_login` (
-    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
-    `clave` VARCHAR(64) NOT NULL,
-    `intentado_en` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX `idx_intentos_clave_fecha` (`clave`, `intentado_en`)
-) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- IMPORTANTE: aquí NO se crean usuarios con contraseñas conocidas.
+-- Crea tu administrador con:  php deploy/generar_hash.php
+-- y pega el SQL que genera en phpMyAdmin (pestaña SQL).
 
--- Usuarios de prueba (cámbialos después de publicar):
---   admin@test.com    / admin123
---   cliente@test.com  / cliente123
-INSERT INTO `usuarios` (`nombre`, `email`, `password`, `rol`) VALUES
-('Administrador', 'admin@test.com', '$2y$12$NLqn1xdpM40gV50uLh8jWuy9SBLKrDpV7Qnn.74zQo5ft5lEhcG1q', 'administrador'),
-('Cliente de prueba', 'cliente@test.com', '$2y$12$1JIP9/1If8FC0mjWsG.MmeL8kl2Ayuvw8PP6GQx0T6bSkpkyxIW/2', 'cliente')
-ON DUPLICATE KEY UPDATE `email` = `email`;
+-- Control de intentos fallidos de inicio de sesión (anti fuerza bruta).
+CREATE TABLE IF NOT EXISTS `login_intentos` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `ip` VARCHAR(45) NOT NULL,
+    `email` VARCHAR(150) NOT NULL,
+    `intentos` INT NOT NULL DEFAULT 0,
+    `bloqueado_hasta` DATETIME NULL,
+    `actualizado` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY `uq_login_ip_email` (`ip`, `email`),
+    KEY `idx_login_actualizado` (`actualizado`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

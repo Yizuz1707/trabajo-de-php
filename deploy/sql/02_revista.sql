@@ -31,6 +31,14 @@ CREATE TABLE IF NOT EXISTS `boletin_suscriptores` (
     `fecha_suscripcion` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+-- Control de suscripciones al boletín por IP (anti spam).
+CREATE TABLE IF NOT EXISTS `boletin_intentos` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `ip` VARCHAR(45) NOT NULL,
+    `creado_en` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_boletin_intentos_ip_fecha` (`ip`, `creado_en`)
+) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 INSERT INTO `articulos` (`numero`, `categoria`, `tiempo_lectura`, `color_cabecera`, `titulo`, `resumen`) VALUES
 ('01', 'CRÓNICA', '8 MIN', 'lime', 'Bailar cuando todo arde', 'De Iztapalapa a Ecatepec: espacios autogestivos donde bailar también es defender el derecho a la ciudad.'),
 ('02', 'POLÍTICA CULTURAL', '12 MIN', 'blue', '¿Quién puede hacer ruido?', 'Presupuesto, censura y acceso: la música independiente frente a las instituciones que deciden qué cultura importa.'),

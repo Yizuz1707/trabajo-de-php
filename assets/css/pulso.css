@@ -581,6 +581,14 @@ a:hover {
     border-radius: 2px;
 }
 
+/* Alturas del ecualizador (antes eran style="" en el HTML). */
+.card-soundwaves span:nth-child(1) { height: 30px; }
+.card-soundwaves span:nth-child(2) { height: 55px; }
+.card-soundwaves span:nth-child(3) { height: 70px; }
+.card-soundwaves span:nth-child(4) { height: 45px; }
+.card-soundwaves span:nth-child(5) { height: 60px; }
+.card-soundwaves span:nth-child(6) { height: 25px; }
+
 .card-body {
     padding: 30px 25px;
     display: flex;
