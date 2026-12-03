@@ -31,6 +31,7 @@ En VistaPanel entra a **MySQL Databases** (o "Bases de datos MySQL") y crea una 
 2. Selecciona la base de datos que creaste (arriba, en la lista de bases).
 3. Pestaña **Import** → elegir archivo → selecciona `deploy/sql/01_base.sql` de tu PC → **Import**.
 4. Repite con `deploy/sql/02_revista.sql`.
+5. Importa también `deploy/sql/03_cuenta_cliente.sql` para activar favoritos, historias guardadas y preferencias.
 
 > Usa los SQL de `deploy/sql/`, no los originales: los originales intentan crear la base de datos y el hosting no te da permiso para eso.
 

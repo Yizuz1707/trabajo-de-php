@@ -25,6 +25,20 @@ final class Usuario
         return is_string($rol) ? $rol : false;
     }
 
+    /**
+     * @return array{id:int|string,nombre:string,email:string,rol:string}|false
+     */
+    public static function buscarClientePorId(int $id): array|false
+    {
+        $stmt = Database::getConexion()->prepare(
+            "SELECT id, nombre, email, rol FROM usuarios WHERE id = :id AND rol = 'cliente' LIMIT 1"
+        );
+        $stmt->execute([':id' => $id]);
+        $usuario = $stmt->fetch();
+
+        return is_array($usuario) ? $usuario : false;
+    }
+
     public static function crearCliente(string $nombre, string $email, string $password): void
     {
         $email = strtolower(trim($email));

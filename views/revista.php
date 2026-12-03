@@ -7,6 +7,7 @@ if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) 
 require_once __DIR__ . '/../config/seguridad.php';
 iniciar_sesion();
 $csrfToken = csrf_token();
+require_once __DIR__ . '/../models/CatalogoRevista.php';
 
 $titulosPagina = [
     'historias' => 'Historias',
@@ -119,6 +120,9 @@ if ($paginaActual === 'artista') {
 
 $registroSuccess = $_SESSION['registro_success'] ?? null;
 unset($_SESSION['registro_success']);
+$mensajeCuenta = $_SESSION['cuenta_mensaje'] ?? null;
+$errorCuenta = $_SESSION['cuenta_error'] ?? null;
+unset($_SESSION['cuenta_mensaje'], $_SESSION['cuenta_error']);
 
 // Intentar consultar base de datos si existe conexión
 $articulos = [];
@@ -139,34 +143,8 @@ if (file_exists(__DIR__ . '/../config/conexion.php')) {
     }
 }
 
-// Datos por defecto (Figma Make - Pulso)
 if (empty($articulos)) {
-    $articulos = [
-        [
-            'numero' => '01',
-            'categoria' => 'CRÓNICA',
-            'tiempo_lectura' => '8 MIN',
-            'color_cabecera' => 'lime',
-            'titulo' => 'Bailar cuando todo arde',
-            'resumen' => 'De Iztapalapa a Ecatepec: espacios autogestivos donde bailar también es defender el derecho a la ciudad.'
-        ],
-        [
-            'numero' => '02',
-            'categoria' => 'POLÍTICA CULTURAL',
-            'tiempo_lectura' => '12 MIN',
-            'color_cabecera' => 'blue',
-            'titulo' => '¿Quién puede hacer ruido?',
-            'resumen' => 'Presupuesto, censura y acceso: la música independiente frente a las instituciones que deciden qué cultura importa.'
-        ],
-        [
-            'numero' => '03',
-            'categoria' => 'ESCENA',
-            'tiempo_lectura' => '6 MIN',
-            'color_cabecera' => 'coral',
-            'titulo' => 'El club de los que no piden permiso',
-            'resumen' => 'Monterrey, Guadalajara y Tijuana: nuevos foros y sellos que operan bajo sus propias reglas.'
-        ]
-    ];
+    $articulos = CatalogoRevista::articulosPorDefecto();
 }
 
 if (empty($artistas)) {
@@ -201,89 +179,52 @@ if (empty($artistas)) {
     ];
 }
 
-$cancionesRecomendadas = [
-    [
-        'genero' => 'CORRIDOS TUMBADOS',
-        'cancion' => 'TQM',
-        'artista' => 'FUERZA REGIDA',
-        'imagen' => 'assets/img/recomendacion-fuerza-regida.png',
-        'clase_imagen' => 'recommendation-photo--portrait',
-        'descripcion' => 'Un sonido actual y enérgico para abrir tu lista de reproducción.',
-        'busqueda' => 'Fuerza Regida TQM'
-    ],
-    [
-        'genero' => 'CORRIDOS TUMBADOS',
-        'cancion' => 'Sabor Fresa',
-        'artista' => 'FUERZA REGIDA',
-        'imagen' => 'assets/img/cancion-sabor-fresa.png',
-        'clase_imagen' => 'recommendation-photo--portrait',
-        'descripcion' => 'Un corrido tumbado de ritmo pegajoso y sonido contemporáneo.',
-        'busqueda' => 'Fuerza Regida Sabor Fresa'
-    ],
-    [
-        'genero' => 'CORRIDOS TUMBADOS',
-        'cancion' => 'Harley Quinn',
-        'artista' => 'FUERZA REGIDA & MARSHMELLO',
-        'imagen' => 'assets/img/cancion-harley-quinn.png',
-        'clase_imagen' => 'recommendation-photo--portrait',
-        'descripcion' => 'Una colaboración de corridos tumbados con producción electrónica.',
-        'busqueda' => 'Fuerza Regida Marshmello Harley Quinn'
-    ],
-    [
-        'genero' => 'NORTEÑO-BANDA',
-        'cancion' => 'A la antigüita',
-        'artista' => 'CALIBRE 50',
-        'imagen' => 'assets/img/recomendacion-calibre-50.png',
-        'clase_imagen' => '',
-        'descripcion' => 'Ritmo alegre y sonido norteño-banda para cantar en grupo.',
-        'busqueda' => 'Calibre 50 A la antigüita'
-    ],
-    [
-        'genero' => 'NORTEÑO-BANDA',
-        'cancion' => 'Simplemente Gracias',
-        'artista' => 'CALIBRE 50',
-        'imagen' => 'assets/img/cancion-simplemente-gracias.png',
-        'clase_imagen' => '',
-        'descripcion' => 'Una canción romántica con el sonido característico de la banda.',
-        'busqueda' => 'Calibre 50 Simplemente Gracias'
-    ],
-    [
-        'genero' => 'NORTEÑO-BANDA',
-        'cancion' => 'Siempre Te Voy A Querer',
-        'artista' => 'CALIBRE 50',
-        'imagen' => 'assets/img/cancion-siempre-te-voy-a-querer.png',
-        'clase_imagen' => '',
-        'descripcion' => 'Una declaración de amor en clave norteño-banda.',
-        'busqueda' => 'Calibre 50 Siempre Te Voy A Querer'
-    ],
-    [
-        'genero' => 'CUMBIA NORTEÑA',
-        'cancion' => 'No Se Va',
-        'artista' => 'GRUPO FRONTERA',
-        'imagen' => 'assets/img/recomendacion-grupo-frontera.png',
-        'clase_imagen' => '',
-        'descripcion' => 'Una melodía romántica con ritmo suave y bailable.',
-        'busqueda' => 'Grupo Frontera No Se Va'
-    ],
-    [
-        'genero' => 'CUMBIA NORTEÑA',
-        'cancion' => 'Que Vuelvas',
-        'artista' => 'GRUPO FRONTERA & CARIN LEÓN',
-        'imagen' => 'assets/img/cancion-que-vuelvas.png',
-        'clase_imagen' => '',
-        'descripcion' => 'Una colaboración romántica que combina cumbia y música norteña.',
-        'busqueda' => 'Grupo Frontera Carin Leon Que Vuelvas'
-    ],
-    [
-        'genero' => 'CUMBIA NORTEÑA',
-        'cancion' => 'un x100to',
-        'artista' => 'GRUPO FRONTERA & BAD BUNNY',
-        'imagen' => 'assets/img/cancion-un-x100to.png',
-        'clase_imagen' => '',
-        'descripcion' => 'Una cumbia norteña con una colaboración de alcance internacional.',
-        'busqueda' => 'Grupo Frontera Bad Bunny un x100to'
-    ]
-];
+$cancionesRecomendadas = CatalogoRevista::canciones();
+$cancionesGuardadas = [];
+$historiasGuardadas = [];
+
+if (($_SESSION['usuario_rol'] ?? '') === 'cliente' && isset($_SESSION['usuario_id'])) {
+    require_once __DIR__ . '/../models/BibliotecaCliente.php';
+    require_once __DIR__ . '/../models/ActividadCliente.php';
+
+    try {
+        $usuarioId = (int) $_SESSION['usuario_id'];
+        if ($paginaActual === 'escucha') {
+            $cancionesGuardadas = array_column(
+                BibliotecaCliente::listar($usuarioId, 'cancion'),
+                'clave'
+            );
+        } elseif ($paginaActual === 'historias') {
+            $historiasGuardadas = array_column(
+                BibliotecaCliente::listar($usuarioId, 'historia'),
+                'clave'
+            );
+        }
+
+        $titulosActividad = [
+            'inicio' => ['Portada', 'Inicio'],
+            'historias' => ['Historias', 'Historias'],
+            'artistas' => ['Artistas', 'Artistas'],
+            'escucha' => ['Escucha', 'Escucha'],
+            'suscribete' => ['Suscríbete', 'Suscripción']
+        ];
+        if (isset($titulosActividad[$paginaActual])) {
+            ActividadCliente::registrar(
+                $usuarioId,
+                $titulosActividad[$paginaActual][1],
+                $titulosActividad[$paginaActual][0]
+            );
+        } elseif ($paginaActual === 'artista' && $artistaSeleccionado !== null) {
+            ActividadCliente::registrar(
+                $usuarioId,
+                'Artistas',
+                'Perfil: ' . $artistaSeleccionado['nombre']
+            );
+        }
+    } catch (Throwable $e) {
+        error_log('Error al actualizar la actividad o biblioteca del cliente: ' . $e->getMessage());
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -330,6 +271,12 @@ $cancionesRecomendadas = [
         <div class="registration-notice" role="status">
             <?= htmlspecialchars($registroSuccess, ENT_QUOTES, 'UTF-8') ?>
         </div>
+    <?php endif; ?>
+    <?php if (is_string($mensajeCuenta) && $mensajeCuenta !== ''): ?>
+        <div class="registration-notice" role="status"><?= htmlspecialchars($mensajeCuenta, ENT_QUOTES, 'UTF-8') ?></div>
+    <?php endif; ?>
+    <?php if (is_string($errorCuenta) && $errorCuenta !== ''): ?>
+        <div class="registration-notice" role="alert"><?= htmlspecialchars($errorCuenta, ENT_QUOTES, 'UTF-8') ?></div>
     <?php endif; ?>
 
     <main>
@@ -429,6 +376,26 @@ $cancionesRecomendadas = [
                         <div class="card-body">
                             <h3 class="card-title"><?= htmlspecialchars($art['titulo']) ?></h3>
                             <p class="card-excerpt"><?= htmlspecialchars($art['resumen']) ?></p>
+                            <?php if (($_SESSION['usuario_rol'] ?? '') === 'cliente'): ?>
+                                <?php
+                                $claveHistoria = is_numeric($art['id'] ?? null)
+                                    ? 'articulo-' . (int) $art['id']
+                                    : (string) ($art['id'] ?? '');
+                                $historiaYaGuardada = in_array($claveHistoria, $historiasGuardadas, true);
+                                ?>
+                                <form class="save-item-form" action="controllers/guardados.php" method="POST">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                    <input type="hidden" name="accion" value="guardar">
+                                    <input type="hidden" name="tipo" value="historia">
+                                    <input type="hidden" name="clave" value="<?= htmlspecialchars($claveHistoria, ENT_QUOTES, 'UTF-8') ?>">
+                                    <input type="hidden" name="volver_a" value="historias">
+                                    <button class="save-item-button" type="submit"<?= $historiaYaGuardada ? ' disabled' : '' ?>>
+                                        <?= $historiaYaGuardada ? 'GUARDADA PARA DESPUÉS' : 'GUARDAR PARA LEER DESPUÉS →' ?>
+                                    </button>
+                                </form>
+                            <?php elseif (!isset($_SESSION['usuario_id'])): ?>
+                                <a class="save-item-button save-item-login" href="views/login.php">INGRESA PARA GUARDAR →</a>
+                            <?php endif; ?>
                         </div>
                     </article>
                 <?php endforeach; ?>
@@ -525,7 +492,9 @@ $cancionesRecomendadas = [
                 <p class="recommendations-intro">Nueve canciones para descubrir sonidos actuales de Fuerza Regida, Calibre 50 y Grupo Frontera.</p>
             </div>
             <div class="recommendation-grid">
-                <?php foreach ($cancionesRecomendadas as $indice => $recomendacion): ?>
+                <?php $numeroRecomendacion = 0; ?>
+                <?php foreach ($cancionesRecomendadas as $claveCancion => $recomendacion): ?>
+                    <?php $numeroRecomendacion++; ?>
                     <article class="recommendation-card">
                         <div class="recommendation-artwork">
                             <img
@@ -534,7 +503,7 @@ $cancionesRecomendadas = [
                                 alt="<?= htmlspecialchars($recomendacion['artista'], ENT_QUOTES, 'UTF-8') ?>"
                                 loading="lazy"
                             >
-                            <span class="recommendation-number"><?= sprintf('%02d', $indice + 1) ?> / <?= htmlspecialchars($recomendacion['genero'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class="recommendation-number"><?= sprintf('%02d', $numeroRecomendacion) ?> / <?= htmlspecialchars($recomendacion['genero'], ENT_QUOTES, 'UTF-8') ?></span>
                         </div>
                         <div class="recommendation-content">
                             <div class="recommendation-genre"><?= htmlspecialchars($recomendacion['genero'], ENT_QUOTES, 'UTF-8') ?></div>
@@ -542,6 +511,21 @@ $cancionesRecomendadas = [
                             <div class="recommendation-artist"><?= htmlspecialchars($recomendacion['artista'], ENT_QUOTES, 'UTF-8') ?></div>
                             <p class="recommendation-note"><?= htmlspecialchars($recomendacion['descripcion'], ENT_QUOTES, 'UTF-8') ?></p>
                             <a class="recommendation-link" href="https://music.youtube.com/search?q=<?= rawurlencode($recomendacion['busqueda']) ?>" target="_blank" rel="noopener noreferrer">ESCUCHAR EN YOUTUBE MUSIC ↗</a>
+                            <?php if (($_SESSION['usuario_rol'] ?? '') === 'cliente'): ?>
+                                <?php $cancionYaGuardada = in_array($claveCancion, $cancionesGuardadas, true); ?>
+                                <form class="save-item-form" action="controllers/guardados.php" method="POST">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                    <input type="hidden" name="accion" value="guardar">
+                                    <input type="hidden" name="tipo" value="cancion">
+                                    <input type="hidden" name="clave" value="<?= htmlspecialchars($claveCancion, ENT_QUOTES, 'UTF-8') ?>">
+                                    <input type="hidden" name="volver_a" value="escucha">
+                                    <button class="save-item-button" type="submit"<?= $cancionYaGuardada ? ' disabled' : '' ?>>
+                                        <?= $cancionYaGuardada ? 'EN TUS FAVORITOS' : 'GUARDAR EN MIS FAVORITAS +' ?>
+                                    </button>
+                                </form>
+                            <?php elseif (!isset($_SESSION['usuario_id'])): ?>
+                                <a class="save-item-button save-item-login" href="views/login.php">INGRESA PARA GUARDAR →</a>
+                            <?php endif; ?>
                         </div>
                     </article>
                 <?php endforeach; ?>
@@ -643,15 +627,15 @@ $cancionesRecomendadas = [
                     </section>
                     <section>
                         <h2>2. Información que recopilamos</h2>
-                        <p>Al crear una cuenta, solicitamos nombre, correo electrónico y contraseña. La contraseña se guarda como un hash, no en texto legible. Si te suscribes al boletín, guardamos tu correo electrónico y la fecha de suscripción. El sitio también utiliza una sesión técnica para mantener el inicio de sesión.</p>
+                        <p>Al crear una cuenta, solicitamos nombre, correo electrónico y contraseña; esta última se guarda como un hash, no en texto legible. Si usas las funciones de cuenta, también guardamos tus artistas y géneros preferidos, tus canciones favoritas y las historias que marques para leer después. Mientras tienes una sesión iniciada, registramos las secciones de la revista que visitas y la fecha de acceso. Si te suscribes al boletín, guardamos el correo y la fecha de suscripción. El sitio también utiliza una sesión técnica para mantener el inicio de sesión.</p>
                     </section>
                     <section>
                         <h2>3. Para qué usamos la información</h2>
-                        <p>Utilizamos estos datos para crear y administrar cuentas, permitir el inicio de sesión, gestionar las suscripciones al boletín y mantener la operación y seguridad del sitio. No solicitamos datos de pago en las funciones descritas en este sitio.</p>
+                        <p>Utilizamos estos datos para administrar tu cuenta, guardar el contenido que eliges, personalizar recomendaciones, mostrar tu actividad reciente, gestionar el boletín y mantener la seguridad del sitio. No solicitamos datos de pago en las funciones descritas aquí.</p>
                     </section>
                     <section>
                         <h2>4. Conservación y solicitudes</h2>
-                        <p>La información de una cuenta o suscripción se conserva mientras sea necesaria para prestar esa función, salvo que solicites su eliminación o exista una obligación legal de conservarla. Puedes pedir la baja del boletín, actualizar tus datos o solicitar la eliminación de tu cuenta escribiendo a <a href="mailto:luna1707jesus@gmail.com">luna1707jesus@gmail.com</a>.</p>
+                        <p>Las preferencias y los elementos guardados permanecen en tu cuenta hasta que los elimines o solicites la eliminación de la cuenta. Conservamos como máximo tus 100 actividades más recientes dentro de la revista. La información del boletín se mantiene hasta que solicites la baja. Puedes actualizar tus datos o ejercer tus derechos escribiendo a <a href="mailto:luna1707jesus@gmail.com">luna1707jesus@gmail.com</a>.</p>
                     </section>
                     <section>
                         <h2>5. Compartición y servicios externos</h2>

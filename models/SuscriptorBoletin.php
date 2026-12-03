@@ -2,6 +2,16 @@
 
 final class SuscriptorBoletin
 {
+    public static function estaSuscrito(string $email): bool
+    {
+        $stmt = Database::getConexion()->prepare(
+            'SELECT 1 FROM boletin_suscriptores WHERE email = :email LIMIT 1'
+        );
+        $stmt->execute([':email' => strtolower(trim($email))]);
+
+        return (bool) $stmt->fetchColumn();
+    }
+
     public static function contarTodos(): int
     {
         return (int) Database::getConexion()
