@@ -8,3 +8,6 @@
 # Archivos temporales del sistema
 Thumbs.db
 .DS_Store
+
+# Diagnostico temporal de conexion (se borra al terminar la publicacion)
+/prueba_conexion.php

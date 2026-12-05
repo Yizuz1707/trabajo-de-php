@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Documentación técnica — PULSO (Proyecto final PHP + MySQL)</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+  :root { --tinta:#1b1b1b; --gris:#555; --linea:#d9d9d9; --acento:#b3122f; --fondo:#f6f6f4; }
+  * { box-sizing: border-box; }
+  body { font-family:"Georgia","Times New Roman",serif; color:var(--tinta); font-size:11.2pt; line-height:1.5; margin:0; }
+  h1,h2,h3,h4,.sans { font-family:"Segoe UI",Arial,Helvetica,sans-serif; }
+  h1 { font-size:20pt; margin:0 0 6pt; }
+  h2 { font-size:14pt; margin:22pt 0 8pt; padding-bottom:4pt; border-bottom:1.6pt solid var(--acento); color:var(--acento); }
+  h3 { font-size:12pt; margin:14pt 0 5pt; }
+  h4 { font-size:10.8pt; margin:11pt 0 4pt; color:var(--gris); text-transform:uppercase; letter-spacing:.04em; }
+  p { margin:0 0 7pt; text-align:justify; }
+  ul,ol { margin:0 0 8pt; padding-left:20pt; }
+  li { margin-bottom:3pt; }
+  a { color:var(--acento); text-decoration:none; }
+  code,pre { font-family:"Consolas","Courier New",monospace; }
+  code { background:var(--fondo); padding:1px 4px; border-radius:3px; font-size:9.6pt; }
+  pre { background:var(--fondo); border:1px solid var(--linea); border-left:3pt solid var(--acento); padding:8pt 10pt;
+        font-size:9pt; line-height:1.35; white-space:pre-wrap; word-wrap:break-word; margin:0 0 9pt; }
+  table { width:100%; border-collapse:collapse; margin:0 0 10pt; font-size:9.8pt; }
+  th { background:#ececea; text-align:left; padding:5pt 6pt; border:1px solid var(--linea);
+       font-family:"Segoe UI",Arial,sans-serif; font-size:9.4pt; }
+  td { padding:5pt 6pt; border:1px solid var(--linea); vertical-align:top; }
+  tbody tr:nth-child(even) td { background:#fafaf8; }
+  .portada { text-align:center; padding-top:26mm; page-break-after:always; }
+  .portada .institucion { font-family:"Segoe UI",Arial,sans-serif; font-size:12pt; letter-spacing:.16em; text-transform:uppercase; color:var(--gris); }
+  .portada .titulo { font-family:"Segoe UI",Arial,sans-serif; font-size:34pt; font-weight:800; letter-spacing:.06em; margin:16mm 0 2mm; color:var(--acento); }
+  .portada .subtitulo { font-family:"Segoe UI",Arial,sans-serif; font-size:13pt; margin-bottom:16mm; color:#333; }
+  .portada .linea { width:60mm; border-top:2pt solid var(--acento); margin:0 auto 14mm; }
+  .portada table { width:78%; margin:0 auto; font-size:10.5pt; }
+  .portada td { border:none; border-bottom:1px solid var(--linea); padding:6pt 4pt; }
+  .portada td:first-child { text-align:right; color:var(--gris); width:42%; }
+  .campo { background:#fff6c9; padding:0 3px; font-style:italic; }
+  .aviso { border:1.4pt solid var(--acento); background:#fff8f8; padding:8pt 10pt; margin:0 0 10pt; }
+  .nota { border-left:3pt solid var(--gris); background:var(--fondo); padding:7pt 10pt; margin:0 0 10pt; font-size:10.2pt; }
+  .ficha { border:1px solid var(--linea); border-top:3pt solid var(--acento); }
+  .ficha td { border:none; border-bottom:1px solid var(--linea); }
+  .ficha td:first-child { width:30%; background:#fafaf8; font-family:"Segoe UI",Arial,sans-serif; font-size:9.4pt; color:var(--gris); }
+  .saltopagina { page-break-before:always; }
+  .evitar { page-break-inside:avoid; }
+  .pie { margin-top:18pt; border-top:1px solid var(--linea); padding-top:6pt; font-size:9pt; color:var(--gris); }
+  .firma { margin-top:26mm; }
+  .firma td { border:none; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="institucion">«[Nombre de la institución / universidad]»</div>
+  <div class="linea"></div>
+  <div class="titulo">PULSO</div>
+  <div class="subtitulo">Revista musical independiente<br>Proyecto final — PHP y MySQL</div>
+
+  <table>
+    <tr><td>Asignatura</td><td class="campo">[Nombre de la asignatura]</td></tr>
+    <tr><td>Docente</td><td class="campo">[Nombre del docente]</td></tr>
+    <tr><td>Alumno</td><td class="campo">[Nombre completo del estudiante]</td></tr>
+    <tr><td>Correo institucional</td><td class="campo">[correo institucional]</td></tr>
+    <tr><td>Sitio publicado</td><td>https://melased.gt.tc</td></tr>
+    <tr><td>Repositorio</td><td>https://github.com/Yizuz1707/trabajo-de-php</td></tr>
+    <tr><td>Fecha de entrega</td><td class="campo">[Ciudad], [mes] de 2026</td></tr>
+    <tr><td>Versión del documento</td><td>1.0</td></tr>
+  </table>
+
+  <div class="firma">
+    <table>
+      <tr><td style="width:45%"></td><td style="width:10%"></td><td style="width:45%"></td></tr>
+      <tr>
+        <td style="border-top:1px solid #333;padding-top:3pt;font-size:9.5pt;color:#555">Firma del alumno</td>
+        <td></td>
+        <td style="border-top:1px solid #333;padding-top:3pt;font-size:9.5pt;color:#555">Firma del docente</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<h1>Ficha técnica del proyecto</h1>
+<table class="ficha">
+  <tr><td>Nombre del sistema</td><td>PULSO — Revista musical independiente</td></tr>
+  <tr><td>Tipo de aplicación</td><td>Sitio web dinámico (portal editorial con área privada y panel de administración)</td></tr>
+  <tr><td>Categoría</td><td>Proyecto final de la asignatura de PHP y MySQL</td></tr>
+  <tr><td>Lenguaje principal</td><td>PHP 8 (compatible con PHP 8.4 del hosting)</td></tr>
+  <tr><td>Base de datos</td><td>MySQL / MariaDB (InnoDB, utf8mb4_unicode_ci)</td></tr>
+  <tr><td>Arquitectura</td><td>MVC ligero por capas: <code>views</code> / <code>controllers</code> / <code>models</code> + <code>config</code></td></tr>
+  <tr><td>Servidor web</td><td>Apache 2.4 (XAMPP en local y Apache de InfinityFree en producción)</td></tr>
+  <tr><td>Entorno de desarrollo</td><td>Windows 11 Pro (64 bits) · XAMPP · Visual Studio Code · Git</td></tr>
+  <tr><td>Entorno de producción</td><td>InfinityFree (plan gratuito) · subdominio <code>melased.gt.tc</code> · SSL/TLS</td></tr>
+  <tr><td>Volumen de código</td><td>29 archivos PHP · 2 715 líneas PHP · 4 archivos CSS/JS · 13 imágenes</td></tr>
+  <tr><td>Modelo de datos</td><td>10 tablas relacionales con claves foráneas e índices</td></tr>
+  <tr><td>Control de versiones</td><td>Git (rama <code>main</code>, 8 commits) + GitHub</td></tr>
+  <tr><td>Asistencia con IA</td><td>Sí — herramientas de IA generativa como apoyo de revisión, seguridad y documentación (sección 13)</td></tr>
+</table>
+
+<h2>Resumen</h2>
+<p>
+PULSO es una revista digital de música independiente declarada como <em>proyecto final</em> de la asignatura de PHP y MySQL.
+El sistema resuelve el problema de publicar y administrar contenido editorial sin depender de un gestor de contenido cerrado:
+la portada pública se construye con PHP a partir de la base de datos, y el sistema añade un área privada para
+clientes (preferencias musicales, canciones e historias guardadas, actividad reciente) y un panel de administración
+con estadísticas de visitas, usuarios y suscripciones al boletín.
+</p>
+<p>
+El proyecto se desarrolló de forma iterativa y concluyó con una <strong>auditoría de seguridad completa</strong>:
+antes de publicar se corrigieron nueve debilidades (exposición de archivos, cookies de sesión, fuerza bruta, usuarios
+de prueba, abuso del boletín, cabeceras HTTP, ausencia de HTTPS, escapado de salida y acceso directo a carpetas
+internas). Todas las correcciones fueron verificadas con pruebas reproducibles y registradas en el historial de Git.
+La publicación en hosting gratuito se realizó con <strong>certificado SSL activo</strong>, base de datos migrada
+mediante phpMyAdmin y un paquete de despliegue depurado que excluye credenciales, SQL y archivos de diagnóstico.
+</p>
+
+<div class="aviso">
+  <strong>Nota para el docente:</strong> los campos marcados en amarillo (marcador <span class="campo">[ … ]</span>)
+  corresponden a los datos académicos que debe completar el alumno: institución, asignatura, docente, nombre, correo
+  institucional, ciudad y fecha de entrega. El resto del documento contiene únicamente información verificada del
+  proyecto.
+</div>
+
+<h2 class="saltopagina">1. Introducción</h2>
+
+<h3>1.1 Contexto</h3>
+<p>
+Las publicaciones musicales independientes suelen depender de plataformas generalistas (redes sociales o gestores
+gratuitos) que no permiten estructurar el contenido por edición, ni relacionarlo con la cuenta del lector. Una
+revista digital propia resuelve esa limitación: el contenido editorial se modela como datos y, por tanto, puede
+administrarse desde un panel, consultarse con criterios propios y relacionarse con el comportamiento de cada usuario.
+</p>
+
+<h3>1.2 Problemática</h3>
+<p>
+Construir una aplicación web completa con PHP y MySQL implica resolver, además de la lógica de negocio, cuatro
+familias de problemas: la <strong>organización del código</strong> para que sea mantenible, la <strong>persistencia
+correcta</strong> de los datos sin exponerlos a inyección SQL, el <strong>control de acceso</strong> por rol y la
+<strong>protección del sitio</strong> frente a ataques habituales en hosting compartido. El presente proyecto aborda
+las cuatro dimensiones en un único sistema funcional y publicado.
+</p>
+
+<h3>1.3 Objetivo general</h3>
+<p>
+Desarrollar y publicar una revista digital en PHP y MySQL que incluya portada editorial, registro e inicio de sesión
+con roles, área privada para clientes, panel de administración y un nivel de seguridad verificable suficiente para
+operar en hosting compartido gratuito.
+</p>
+
+<h3>1.4 Objetivos específicos</h3>
+<ol>
+  <li>Modelar el contenido editorial (artículos, artistas) y la información de usuarios en una base de datos relacional normalizada.</li>
+  <li>Implementar la portada pública con diseño propio y contenido dinámico desde la base de datos.</li>
+  <li>Implementar autenticación segura con dos roles (administrador y cliente) y recuperación controlada de sesión.</li>
+  <li>Construir un panel privado del cliente con perfil, preferencias musicales, guardados y bitácora de actividad.</li>
+  <li>Construir un panel de administración con métricas, gestión de usuarios y control del boletín.</li>
+  <li>Auditar y corregir las debilidades de seguridad antes de la publicación.</li>
+  <li>Publicar el sistema en hosting gratuito con HTTPS y verificar su funcionamiento extremo a extremo.</li>
+</ol>
+
+<h3>1.5 Alcance</h3>
+<p>
+El alcance comprende el sitio público, el área autenticada, el panel de administración, la base de datos y el proceso
+de publicación. <strong>No</strong> comprende la redacción periodística del contenido (los artículos y datos de
+artistas son conjuntos de muestra cargados por SQL), el envío real de correo electrónico al boletín (la suscripción
+se registra en base de datos) ni la monetización mediante publicidad o pagos en línea.
+</p>
+
+<h2>2. Fundamentos técnicos aplicados</h2>
+<table>
+  <thead><tr><th style="width:24%">Concepto</th><th>Definición aplicada en el proyecto</th></tr></thead>
+  <tbody>
+    <tr><td>Modelo LAMP</td><td>Conjunto Linux/Apache/MySQL/PHP. En este proyecto se usa en Windows (XAMPP) durante el desarrollo y Apache + MySQL de hosting compartido en producción.</td></tr>
+    <tr><td>Arquitectura MVC</td><td>Separación entre <em>views</em> (presentación), <em>controllers</em> (lógica de petición y redirección) y <em>models</em> (acceso a datos). Reduce el acoplamiento y facilita las pruebas.</td></tr>
+    <tr><td>PDO y consultas preparadas</td><td>La capa de acceso a datos usa <code>PDO</code> con parámetros enlazados (<code>prepare</code> + <code>execute</code>), de modo que los datos del usuario nunca se concatenan en el SQL.</td></tr>
+    <tr><td>Hashing con bcrypt</td><td>Las contraseñas se almacenan con <code>password_hash()</code> (bcrypt por defecto en PHP) y se verifican con <code>password_verify()</code>. Nunca se guardan en texto plano.</td></tr>
+    <tr><td>Sesiones y cookies</td><td>El estado de autenticación se mantiene en sesión del servidor. La cookie se endurece con <code>HttpOnly</code>, <code>SameSite=Lax</code> y <code>Secure</code> cuando la conexión es HTTPS.</td></tr>
+    <tr><td>CSRF</td><td>Cada formulario POST incluye un token aleatorio por sesión, validado en el servidor; sin el token la acción se rechaza.</td></tr>
+    <tr><td>XSS y escapado de salida</td><td>Todo dato dinámico se imprime con <code>htmlspecialchars($valor, ENT_QUOTES, 'UTF-8')</code>, escapando comillas y caracteres de control.</td></tr>
+    <tr><td>Cabeceras de seguridad (CSP)</td><td>Una <em>Content-Security-Policy</em> estricta limita el origen de scripts, estilos, imágenes y conexiones; además se envían <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code> y <code>Permissions-Policy</code>.</td></tr>
+    <tr><td>HTTPS y HSTS</td><td>El sitio fuerza HTTPS con redirección 301 y envía <code>Strict-Transport-Security</code> (30 días) para que el navegador no baje a HTTP.</td></tr>
+    <tr><td>Control de acceso (IDOR)</td><td>Las consultas del área privada filtran siempre por <code>usuario_id</code> tomado de la sesión, nunca del formulario.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Requisitos</h2>
+
+<h3>3.1 Requisitos funcionales</h3>
+<table>
+  <thead><tr><th style="width:9%">ID</th><th style="width:28%">Requisito</th><th>Detalle</th></tr></thead>
+  <tbody>
+    <tr><td>RF-01</td><td>Portada editorial pública</td><td>Mostrar artículos y artistas almacenados en la base de datos, con secciones fijas y contenido dinámico.</td></tr>
+    <tr><td>RF-02</td><td>Registro de usuarios</td><td>Alta de cuentas con nombre, correo y contraseña; el rol se asigna como <code>cliente</code>.</td></tr>
+    <tr><td>RF-03</td><td>Inicio de sesión y cierre</td><td>Autenticación por correo y contraseña, con regeneración del identificador de sesión.</td></tr>
+    <tr><td>RF-04</td><td>Perfil del cliente</td><td>Actualizar nombre y correo desde el área privada.</td></tr>
+    <tr><td>RF-05</td><td>Preferencias musicales</td><td>Registrar artistas y géneros preferidos, con recomendaciones personalizadas.</td></tr>
+    <tr><td>RF-06</td><td>Biblioteca personal</td><td>Guardar y eliminar canciones e historias; los duplicados se controlan con índice único.</td></tr>
+    <tr><td>RF-07</td><td>Bitácora de actividad</td><td>Registrar las últimas acciones del cliente (máximo 100 registros por usuario).</td></tr>
+    <tr><td>RF-08</td><td>Boletín</td><td>Suscripción de correo con validación y control de frecuencia.</td></tr>
+    <tr><td>RF-09</td><td>Panel de administración</td><td>Métricas de clientes, visitas y suscriptores; listado de usuarios y de inicios de sesión.</td></tr>
+    <tr><td>RF-10</td><td>Gestión de cuentas</td><td>El administrador puede editar el rol o eliminar cuentas de tipo cliente.</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 Requisitos no funcionales</h3>
+<table>
+  <thead><tr><th style="width:9%">ID</th><th style="width:28%">Requisito</th><th>Detalle</th></tr></thead>
+  <tbody>
+    <tr><td>RNF-01</td><td>Seguridad</td><td>Consultas preparadas, cifrado de contraseñas, CSRF, escapado de salida, cabeceras de seguridad, HTTPS obligatorio y bloqueo de archivos internos.</td></tr>
+    <tr><td>RNF-02</td><td>Usabilidad</td><td>Diseño adaptable a móvil, mensajes de error claros y navegación coherente entre portada, cuenta y administración.</td></tr>
+    <tr><td>RNF-03</td><td>Mantenibilidad</td><td>Código separado por capas, nombres de archivo en español, comentarios donde aportan contexto y configuración externa a la base de datos.</td></tr>
+    <tr><td>RNF-04</td><td>Portabilidad</td><td>La aplicación funciona en local (HTTP) y en producción (HTTPS) sin cambios de código: el mismo <code>.htaccess</code> excluye los entornos locales de la redirección.</td></tr>
+    <tr><td>RNF-05</td><td>Trazabilidad</td><td>Todo el trabajo está versionado en Git con mensajes descriptivos.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="saltopagina">4. Modelado de datos</h2>
+<p>
+El esquema se diseñó en MySQL/MariaDB con motor InnoDB, codificación <code>utf8mb4</code> (para correcto
+almacenamiento de acentos y símbolos) y ordenación <code>utf8mb4_unicode_ci</code>. Todas las tablas declaran
+explícitamente sus claves foráneas e índices de consulta.
+</p>
+
+<h3>4.1 Tablas</h3>
+<table>
+  <thead><tr><th style="width:20%">Tabla</th><th style="width:24%">Campos principales</th><th>Propósito</th></tr></thead>
+  <tbody>
+    <tr><td><code>usuarios</code></td><td>id, nombre, email (único), password, rol, fecha_registro</td><td>Cuentas del sistema. <code>rol</code> es ENUM <code>administrador</code> / <code>cliente</code>. En producción se crea <strong>sin usuarios de prueba</strong>.</td></tr>
+    <tr><td><code>visitas</code></td><td>id, usuario_id, nombre_usuario, email_usuario, fecha_visita</td><td>Historial de inicios de sesión. La clave foránea usa <code>ON DELETE SET NULL</code> para conservar el registro histórico.</td></tr>
+    <tr><td><code>login_intentos</code></td><td>id, ip, email, intentos, bloqueado_hasta, actualizado</td><td>Control de fuerza bruta. Índice único <code>(ip, email)</code> para contabilizar la combinación.</td></tr>
+    <tr><td><code>articulos</code></td><td>id, numero, categoria, tiempo_lectura, color_cabecera, titulo, resumen, contenido</td><td>Artículos de la revista.</td></tr>
+    <tr><td><code>artistas</code></td><td>id, numero, genero, origen, nombre, enlace_texto, arte_tipo, imagen</td><td>Artistas y grupos destacados.</td></tr>
+    <tr><td><code>boletin_suscriptores</code></td><td>id, email (único), fecha_suscripcion</td><td>Suscritos al boletín.</td></tr>
+    <tr><td><code>boletin_intentos</code></td><td>id, ip, creado_en</td><td>Ventana de frecuencia para evitar spam en el boletín.</td></tr>
+    <tr><td><code>preferencias_cliente</code></td><td>usuario_id, tipo, valor, fecha_actualizacion</td><td>Artistas y géneros preferidos. Clave primaria compuesta y borrado en cascada.</td></tr>
+    <tr><td><code>guardados_cliente</code></td><td>id, usuario_id, tipo, clave, titulo, artista, resumen, imagen, enlace, fecha_guardado</td><td>Canciones e historias guardadas, con índice único que evita duplicados.</td></tr>
+    <tr><td><code>actividad_cliente</code></td><td>id, usuario_id, seccion, titulo, fecha_actividad</td><td>Bitácora de actividad, limitada a las 100 filas más recientes por usuario.</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 Script de despliegue de la base de datos</h3>
+<p>
+Para el hosting se prepararon tres scripts en <code>deploy/sql/</code>, sin <code>CREATE DATABASE</code> (el hosting
+crea la base y no concede ese permiso):
+</p>
+<pre>deploy/sql/01_base.sql            usuarios, visitas, login_intentos
+deploy/sql/02_revista.sql         articulos, artistas, boletin_suscriptores, boletin_intentos
+deploy/sql/03_cuenta_cliente.sql  preferencias_cliente, guardados_cliente, actividad_cliente</pre>
+
+<h2>5. Arquitectura del sistema</h2>
+
+<h3>5.1 Capas</h3>
+<table>
+  <thead><tr><th style="width:22%">Capa</th><th style="width:24%">Ubicación</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td>Presentación</td><td><code>views/</code></td><td>HTML y CSS de cada pantalla. Aplican escapado de salida y tokens CSRF.</td></tr>
+    <tr><td>Control</td><td><code>controllers/</code></td><td>Reciben peticiones, validan sesión, rol, método HTTP y CSRF; llaman al modelo y redirigen.</td></tr>
+    <tr><td>Modelo</td><td><code>models/</code></td><td>Acceso a datos con PDO y consultas preparadas; reglas de dominio.</td></tr>
+    <tr><td>Configuración</td><td><code>config/</code></td><td>Conexión a base de datos, parámetros y funciones de seguridad (sesiones, CSRF, cabeceras).</td></tr>
+    <tr><td>Recursos</td><td><code>assets/</code></td><td>Hojas de estilo, JavaScript e imágenes.</td></tr>
+  </tbody>
+</table>
+
+<h3>5.2 Flujo de una petición autenticada</h3>
+<pre>Navegador
+   |  POST + token CSRF
+   v
+controllers/login.php
+   |- iniciar_sesion()               -> cookie endurecida + cabeceras de seguridad
+   |- validar_csrf()                 -> rechaza token ausente o caducado
+   |- IntentoLogin::estaBloqueado() -> 5 fallos = 15 min de bloqueo por IP+correo
+   |- Usuario::buscarPorEmail()      -> PDO + password_verify()
+   |- Visita::registrar()            -> bitacora del inicio de sesion
+   |- session_regenerate_id(true)    -> evita fijacion de sesion
+   `- header('Location: ...')        -> panel (admin) o portada (cliente)</pre>
+
+<h3>5.3 Estructura de carpetas</h3>
+<pre>proyecto final php/
+|- index.php                 Pagina principal (carga la vista de la revista)
+|- .htaccess                 Bloqueos, cabeceras, HTTPS y HSTS
+|- config/
+|   |- .htaccess             Deniega el acceso HTTP a toda la carpeta
+|   |- conexion.php          Clase Database (PDO, singleton)
+|   |- db_config.php         Parametros + carga de produccion.php
+|   |- produccion.php        Credenciales reales (NO versionado)
+|   `- seguridad.php          Sesiones, CSRF, cabeceras, control de rol
+|- controllers/              login, register, logout, newsletter,
+|                            cuenta, guardados, admin, admin_users
+|- models/                   Usuario, Visita, IntentoLogin, IntentoBoletin,
+|                            SuscriptorBoletin, CatalogoRevista,
+|                            PreferenciasCliente, BibliotecaCliente,
+|                            ActividadCliente
+|- views/                    revista, login, register, dashboard, admin
+|- assets/                   css, js, img (13 imagenes)
+|- deploy/                   sql/ (01, 02, 03) + generar_hash.php
+|- GUIA_PUBLICACION.md       Manual de publicacion
+`- documentacion/            Este documento (HTML + PDF)</pre>
+
+<h2 class="saltopagina">6. Entorno y herramientas utilizadas</h2>
+
+<h3>6.1 ¿Dónde se desarrolló?</h3>
+<p>
+El proyecto se desarrolló íntegramente en el <strong>equipo personal del autor</strong>, con sistema operativo
+<strong>Microsoft Windows 11 Pro de 64 bits</strong>, utilizando un servidor local <strong>XAMPP</strong> que
+proporciona Apache, PHP y MariaDB en el mismo equipo. No se empleó ningún servicio de base de datos remoto ni
+entorno de producción durante el desarrollo: la aplicación se ejecutaba en
+<code>http://localhost/<carpeta>/</code> y se administraba con
+<code>http://localhost/phpmyadmin</code>. El servidor de desarrollo de la extensión de PHP de Visual Studio Code
+se utilizó para comprobaciones puntuales desde el navegador.
+</p>
+
+<h3>6.2 Tabla de herramientas</h3>
+<table>
+  <thead><tr><th style="width:22%">Herramienta</th><th style="width:20%">Versión</th><th>Uso en el proyecto</th></tr></thead>
+  <tbody>
+    <tr><td>Windows 11 Pro</td><td>10.0.26300</td><td>Sistema operativo de desarrollo y de entrega.</td></tr>
+    <tr><td>XAMPP</td><td>8.x</td><td>Entorno local: Apache 2.4, PHP 8.5.13 (CLI) y MariaDB 10.11.19.</td></tr>
+    <tr><td>PHP</td><td>8.5.13 local / 8.4 hosting</td><td>Lógica de negocio, acceso a datos y presentación. Verificación de sintaxis con <code>php -l</code>.</td></tr>
+    <tr><td>MariaDB / MySQL</td><td>10.11.19 local / MariaDB hosting</td><td>Motor relacional; diseño del esquema y consultas preparadas.</td></tr>
+    <tr><td>Apache + .htaccess</td><td>2.4</td><td>Servidor web, reglas de reescritura, bloqueo de rutas y cabeceras HTTP.</td></tr>
+    <tr><td>Visual Studio Code</td><td>—</td><td>Editor de código, control de versiones integrado y terminal.</td></tr>
+    <tr><td>Git</td><td>2.56.1</td><td>Control de versiones local con 8 commits en la rama <code>main</code>.</td></tr>
+    <tr><td>GitHub</td><td>—</td><td>Repositorio remoto <code>Yizuz1707/trabajo-de-php</code> como respaldo y evidencia de avance.</td></tr>
+    <tr><td>InfinityFree</td><td>Plan gratuito</td><td>Hosting de producción: PHP 8.4, MySQL, phpMyAdmin, File Manager, FTP y SSL.</td></tr>
+    <tr><td>phpMyAdmin</td><td>—</td><td>Creación de la base de datos e importación de los scripts SQL.</td></tr>
+    <tr><td>curl / Postman</td><td>—</td><td>Pruebas HTTP de rutas, cabeceras y redirecciones.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="saltopagina">7. Metodología de desarrollo</h2>
+<p>
+El proyecto se desarrolló de manera iterativa e incremental, con commits frecuentes que documentan cada avance. La
+fase final se corresponde con una auditoría de seguridad previa a la publicación, en la que cada corrección se aplicó, se probó
+y se versionó por separado.
+</p>
+
+<h3>7.1 Fases del proyecto</h3>
+<table>
+  <thead><tr><th style="width:8%">Fase</th><th style="width:26%">Objetivo</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Definición del dominio</td><td>Diseño de la portada, del registro y del panel de administración; definición de las 10 tablas.</td></tr>
+    <tr><td>2</td><td>Implementación base</td><td>Portada, autenticación, sesiones, modelos con PDO y vistas.</td></tr>
+    <tr><td>3</td><td>Funciones de cuenta</td><td>Preferencias, biblioteca de guardados, bitácora de actividad y actualizaciones de perfil.</td></tr>
+    <tr><td>4</td><td>Panel de administración</td><td>Métricas de visitas, usuarios y suscriptores; gestión de cuentas de clientes.</td></tr>
+    <tr><td>5</td><td>Auditoría de seguridad</td><td>Nueve correcciones verificadas una a una (sección 9).</td></tr>
+    <tr><td>6</td><td>Despliegue</td><td>Publicación en InfinityFree con HTTPS, migración de la base y verificación en línea (sección 11).</td></tr>
+    <tr><td>7</td><td>Documentación</td><td>Guía de publicación y este documento técnico.</td></tr>
+  </tbody>
+</table>
+
+<h3>7.2 Historial de versiones (Git)</h3>
+<table>
+  <thead><tr><th style="width:12%">Commit</th><th style="width:14%">Fecha</th><th>Descripción</th></tr></thead>
+  <tbody>
+    <tr><td><code>c261af4</code></td><td>2026-12-01</td><td>Initial commit</td></tr>
+    <tr><td><code>c5e6d43</code></td><td>2026-12-01</td><td>Agregar proyecto PHP: revista, login, admin y base de datos</td></tr>
+    <tr><td><code>5d992d8</code></td><td>2026-12-02</td><td>Agregar estadísticas del boletín y mejorar vista de administrador</td></tr>
+    <tr><td><code>d9b2be9</code></td><td>2026-12-02</td><td>Mejoras de seguridad, validación del boletín y archivos de despliegue</td></tr>
+    <tr><td><code>63ba281</code></td><td>2026-12-02</td><td>Endurecimiento de seguridad para producción (CSP, cabeceras y bloqueo en BD)</td></tr>
+    <tr><td><code>4ba24f8</code></td><td>2026-12-02</td><td>Completa datos legales y enlace de contacto</td></tr>
+    <tr><td><code>5e8cfd6</code></td><td>2026-12-02</td><td>Mejora en mi cuenta</td></tr>
+    <tr><td><code>b1537f9</code></td><td>2026-12-02</td><td>Endurecimiento de seguridad y empaquetado para producción</td></tr>
+  </tbody>
+</table>
+
+<h2>8. Funcionalidades implementadas</h2>
+
+<h3>8.1 Portada editorial (<code>views/revista.php</code>)</h3>
+<p>
+La portada se genera con PHP a partir de la tabla <code>articulos</code> y la tabla <code>artistas</code>. Si la base
+de datos no está disponible, la vista degrada de forma controlada y muestra el catálogo de contenido por defecto
+definido en el modelo, de modo que el sitio nunca queda en blanco ante un fallo temporal de la base.
+Incluye la sección editorial principal, la lista de artistas destacados, la banda de canciones recomendadas, los
+textos legales (términos y condiciones y aviso de privacidad) y el formulario del boletín.
+</p>
+
+<h3>8.2 Registro, inicio y cierre de sesión</h3>
+<p>
+El registro (<code>controllers/register.php</code>) valida nombre, correo y contraseña, normaliza el correo en
+minúsculas y crea la cuenta con rol <code>cliente</code>. El inicio de sesión (<code>controllers/login.php</code>)
+aplica el bloqueo por fuerza bruta, valida el token CSRF, verifica la contraseña con <code>password_verify()</code>,
+registra la visita y regenera el identificador de sesión. El cierre (<code>controllers/logout.php</code>) destruye
+la sesión y la cookie.
+</p>
+
+<h3>8.3 Área privada del cliente (<code>views/dashboard.php</code>)</h3>
+<p>
+Incluye edición de perfil y correo, gestión de preferencias por artista y género, recomendaciones personalizadas
+según esas preferencias, canciones favoritas, historias guardadas y bitácora de actividad reciente. Las operaciones de
+escritura se ejecutan en <code>controllers/cuenta.php</code> y <code>controllers/guardados.php</code>, que validan
+sesión, rol de cliente, método POST y token CSRF; además, las consultas de borrado filtran por
+<code>usuario_id</code> de la sesión para impedir el acceso a datos ajenos.
+</p>
+
+<h3>8.4 Boletín</h3>
+<p>
+El formulario valida el formato del correo, inserta la suscripción en <code>boletin_suscriptores</code> (con índice
+único para evitar duplicados) y registra el evento en <code>boletin_intentos</code> para aplicar el límite de
+frecuencia por dirección IP. Cuando se supera el límite, el servidor responde con el código HTTP 429 y la cabecera
+<code>Retry-After</code>.
+</p>
+
+<h3>8.5 Panel de administración (<code>views/admin.php</code>)</h3>
+<p>
+Presenta el total de clientes, visitas y suscriptores, los suscriptores recientes, el listado de usuarios
+registrados y los últimos inicios de sesión. Las acciones de administración (cambiar rol o eliminar cuentas) se
+realizan en <code>controllers/admin_users.php</code>, que exige rol de administrador y token CSRF, y que por diseño
+solo puede administrar cuentas de tipo cliente, nunca otras cuentas de administrador.
+</p>
+
+<h2 class="saltopagina">9. Seguridad: auditoría y endurecimiento</h2>
+<p>
+Antes de publicar el proyecto se realizó una revisión de seguridad que identificó nueve debilidades reales. Cada
+corrección se aplicó por separado, se comprobó con una prueba específica y quedó registrada en un commit
+independiente, de modo que el proceso puede auditarse commit a commit.
+</p>
+
+<h3>9.1 Correcciones aplicadas</h3>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:20%">Debilidad</th><th style="width:30%">Solución implementada</th><th>Verificación</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Archivos internos accesibles por URL (SQL, guía, <code>.git</code>, carpetas <code>config</code> y <code>models</code>)</td><td>Reglas de reescritura en <code>.htaccess</code> que devuelven 404, más un <code>.htaccess</code> denegación total dentro de <code>config/</code> y <code>models/</code></td><td>Peticiones HTTP devuelven 404 y 403 respectivamente</td></tr>
+    <tr><td>2</td><td>Cookies de sesión sin endurecimiento</td><td>Función centralizada <code>iniciar_sesion()</code> con <code>HttpOnly</code>, <code>SameSite=Lax</code> y <code>Secure</code> automático al detectar HTTPS</td><td>Las 9 llamadas dispersas a <code>session_start()</code> se sustituyeron por la función común</td></tr>
+    <tr><td>3</td><td>Ataque de fuerza bruta contra el login</td><td>Tabla <code>login_intentos</code> con bloqueo de 15 minutos tras 5 fallos por combinación IP+correo y límite por IP</td><td>5 fallos consecutivos bloquean la cuenta; al vencer el bloqueo el contador se reinicia correctamente</td></tr>
+    <tr><td>4</td><td>Usuarios de prueba con contraseñas conocidas en la base de producción</td><td>El SQL de hosting se entrega sin usuarios y se incluye <code>deploy/generar_hash.php</code>, un generador local que produce el hash bcrypt del administrador</td><td>Revisión del contenido de <code>deploy/sql/01_base.sql</code></td></tr>
+    <tr><td>5</td><td>Abuso del formulario del boletín</td><td>Límite de 10 suscripciones por IP y hora y espera de 10 segundos por sesión, con respuesta HTTP 429</td><td>La undécima suscripción recibe 429 y <code>Retry-After</code></td></tr>
+    <tr><td>6</td><td>Ausencia de cabeceras de seguridad y CSP permisiva</td><td><code>enviar_cabeceras_seguridad()</code> en PHP y reglas equivalentes en <code>.htaccess</code>; la CSP se endureció eliminando los estilos en línea</td><td>Las cabeceras aparecen en las respuestas del sitio desplegado</td></tr>
+    <tr><td>7</td><td>Tráfico sin cifrar</td><td>Redirección 301 a HTTPS en <code>.htaccess</code> (con excepción para localhost) y cabecera HSTS de 30 días</td><td><code>http://</code> redirige a <code>https://</code> y la respuesta incluye HSTS</td></tr>
+    <tr><td>8</td><td>Escapado de salida inconsistente</td><td>Las 87 llamadas a <code>htmlspecialchars()</code> usan de forma explícita <code>ENT_QUOTES, 'UTF-8'</code></td><td>Comprobación automática sobre todos los archivos PHP del proyecto</td></tr>
+    <tr><td>9</td><td>Acceso directo a carpetas internas</td><td>Guardia PHP en <code>config/seguridad.php</code> y en los 9 modelos, que responden 404 si se invocan directamente</td><td>Las rutas <code>/config/...</code> y <code>/models/...</code> devuelven 403</td></tr>
+  </tbody>
+</table>
+
+<h3>9.2 Medidas de seguridad de base</h3>
+<ul>
+  <li><strong>SQL:</strong> todas las consultas se ejecutan con PDO y parámetros enlazados; no hay concatenación de valores en el SQL.</li>
+  <li><strong>Contraseñas:</strong> cifradas con bcrypt mediante <code>password_hash()</code>; el texto plano nunca se almacena ni se registra.</li>
+  <li><strong>Sesiones:</strong> se regenera el identificador tras autenticarse y se cookie con atributos seguros.</li>
+  <li><strong>CSRF:</strong> token único por sesión exigido en todas las operaciones de escritura (registro, login, perfil, guardados, boletín y administración).</li>
+  <li><strong>Control de acceso:</strong> el rol se verifica contra la base de datos en cada operación sensible, no solo en la sesión.</li>
+  <li><strong>Errores:</strong> los mensajes internos de PHP y de MySQL no se muestran al usuario; se registran en el log del servidor.</li>
+  <li><strong>Configuración:</strong> las credenciales de producción viven en <code>config/produccion.php</code>, archivo excluido de Git y bloqueado por Apache.</li>
+</ul>
+
+<h2 class="saltopagina">10. Pruebas</h2>
+<p>
+Las pruebas se ejecutaron en tres frentes: verificación estática del código, pruebas funcionales de los controles de
+seguridad y verificación del comportamiento real del sitio ya publicado en <code>https://melased.gt.tc</code>.
+</p>
+
+<h3>10.1 Verificación de sintaxis</h3>
+<p>
+Se ejecutó <code>php -l</code> sobre los 29 archivos PHP del proyecto tras cada corrección. El resultado fue
+<em>«No syntax errors detected»</em> en la totalidad de los archivos, sin incidencias pendientes.
+</p>
+
+<h3>10.2 Pruebas funcionales de seguridad</h3>
+<table>
+  <thead><tr><th style="width:30%">Prueba</th><th style="width:34%">Procedimiento</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>Bloqueo por fuerza bruta</td><td>5 intentos fallidos con la misma IP y correo</td><td>Bloqueo de 15 minutos; al simular el vencimiento, 1 fallo nuevo no vuelve a bloquear y 5 fallos sí</td></tr>
+    <tr><td>Límite del boletín</td><td>Suscripciones repetidas desde la misma IP</td><td>La 11.ª devuelve HTTP 429 con <code>Retry-After</code></td></tr>
+    <tr><td>CSRF</td><td>Petición POST sin token válido</td><td>La operación se rechaza y se redirige con mensaje de sesión expirada</td></tr>
+    <tr><td>Escapado de salida</td><td>Recorrido de las llamadas a <code>htmlspecialchars()</code></td><td>87 llamadas, todas con <code>ENT_QUOTES, 'UTF-8'</code></td></tr>
+    <tr><td>Directorio interno</td><td>Petición directa a <code>/config/seguridad.php</code> y <code>/models/Usuario.php</code></td><td>HTTP 403 (Apache) y guardia PHP de respaldo</td></tr>
+    <tr><td>Archivos de diagnóstico</td><td>Petición a <code>/database.sql</code>, <code>/GUIA_PUBLICACION.md</code>, <code>/verificar_conexion.php</code> y <code>/deploy/sql/01_base.sql</code></td><td>HTTP 404 en todos los casos</td></tr>
+    <tr><td>HTTPS forzado</td><td>Petición a <code>http://melased.gt.tc/</code></td><td>Redirección 301 a <code>https://melased.gt.tc/</code></td></tr>
+    <tr><td>Cabeceras</td><td>Inspección de la respuesta del sitio desplegado</td><td>CSP, HSTS, <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code> y <code>Permissions-Policy</code> presentes</td></tr>
+    <tr><td>Paquete de despliegue</td><td>Extracción de <code>publicar.zip</code> y prueba con Apache</td><td>Contiene <code>index.php</code>, <code>.htaccess</code> y las carpetas esperadas; excluye <code>.git</code>, <code>deploy</code>, SQL, guía y credenciales</td></tr>
+  </tbody>
+</table>
+
+<h3>10.3 Pruebas funcionales del sistema</h3>
+<p>
+Se comprobó el ciclo completo de uso: registro de un cliente, inicio de sesión, acceso al área privada, edición del
+perfil, selección de preferencias, guardado y eliminación de canciones e historias, suscripción al boletín y
+visualización de las métricas del panel de administración. El cierre de sesión destruye la sesión y devuelve al
+visitante a la portada pública.
+</p>
+
+<h2 class="saltopagina">11. Despliegue en producción</h2>
+
+<h3>11.1 Hosting y datos del servicio</h3>
+<table>
+  <thead><tr><th style="width:34%">Dato</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Proveedor</td><td>InfinityFree (plan gratuito, sin tarjeta de crédito)</td></tr>
+    <tr><td>Dominio publicado</td><td><code>melased.gt.tc</code></td></tr>
+    <tr><td>URL de la aplicación</td><td><code>https://melased.gt.tc/</code></td></tr>
+    <tr><td>Versión de PHP del hosting</td><td>PHP 8.4</td></tr>
+    <tr><td>Servidor de base de datos</td><td><code>sql307.infinityfree.com</code> (puerto 3306)</td></tr>
+    <tr><td>Base de datos</td><td><code>if0_43594924_pulso</code></td></tr>
+    <tr><td>Usuario de base de datos</td><td><code>if0_43594924</code></td></tr>
+    <tr><td>Credenciales de la aplicación</td><td><code>config/produccion.php</code> (archivo local, no versionado)</td></tr>
+    <tr><td>Carpeta pública</td><td><code>htdocs</code></td></tr>
+    <tr><td>Administración de archivos</td><td>File Manager del panel / FTP (<code>ftpupload.net</code>)</td></tr>
+    <tr><td>Administración de datos</td><td>phpMyAdmin</td></tr>
+    <tr><td>Paquete de subida</td><td><code>publicar.zip</code> (10,1 MB · 56 entradas)</td></tr>
+  </tbody>
+</table>
+
+<h3>11.2 Procedimiento de publicación</h3>
+<ol>
+  <li>Creación de la cuenta de hosting gratuito y del subdominio <code>melased.gt.tc</code> (con SSL del sistema activo).</li>
+  <li>Creación de la base de datos y del usuario en el panel de InfinityFree.</li>
+  <li>Importación de los tres scripts de <code>deploy/sql/</code> mediante phpMyAdmin, en orden.</li>
+  <li>Preparación del paquete <code>publicar.zip</code> sin archivos sensibles ni credenciales.</li>
+  <li>Subida y extracción del paquete dentro de <code>htdocs</code>.</li>
+  <li>Creación de <code>config/produccion.php</code> con los datos de conexión reales.</li>
+  <li>Verificación en línea del sitio, de las rutas protegidas y de las cabeceras de seguridad.</li>
+</ol>
+
+<h3>11.3 Verificación del sitio publicado</h3>
+<table>
+  <thead><tr><th style="width:46%">Ruta comprobada</th><th style="width:18%">Código</th><th>Lectura</th></tr></thead>
+  <tbody>
+    <tr><td><code>https://melased.gt.tc/</code></td><td>200</td><td>La portada de PULSO carga correctamente</td></tr>
+    <tr><td><code>https://melased.gt.tc/views/login.php</code></td><td>200</td><td>El formulario de acceso se muestra</td></tr>
+    <tr><td><code>http://melased.gt.tc/</code></td><td>301 → https</td><td>El tráfico se cifra automáticamente</td></tr>
+    <tr><td><code>/config/…</code> y <code>/models/…</code></td><td>403</td><td>Las carpetas internas no se sirven</td></tr>
+    <tr><td><code>/GUIA_PUBLICACION.md</code>, <code>/database.sql</code>, <code>/deploy/…</code></td><td>404</td><td>Los archivos de trabajo no están expuestos</td></tr>
+  </tbody>
+</table>
+
+<h2>12. Limitaciones y trabajo futuro</h2>
+<ul>
+  <li><strong>Correo real del boletín:</strong> la suscripción se registra en la base de datos, pero todavía no se envía un correo de confirmación. Requiere configurar un servicio de envío con autenticación (SMTP).</li>
+  <li><strong>Gestión de contenido:</strong> el panel de administración muestra métricas y usuarios; la edición de artículos y artistas aún se realiza mediante SQL.</li>
+  <li><strong>Recuperación de contraseña:</strong> no existe flujo de restablecimiento; se planearía con tokens de un solo uso y caducidad.</li>
+  <li><strong>Límites del hosting gratuito:</strong> el plan impone cuotas de visitas, espacio e inodos, y no permite <code>cron</code> ni envío de correo desde PHP.</li>
+  <li><strong>Escalabilidad:</strong> el modelo actual es adecuado para la carga prevista; para un volumen mayor convendría incorporar caché, paginación y una capa de servicios.</li>
+  <li><strong>Pruebas automatizadas:</strong> la verificación actual es manual y por peticiones HTTP; un futuro marco de pruebas unitarias sobre los modelos reforzaría la garantía.</li>
+</ul>
+
+<h2 class="saltopagina">13. Uso de inteligencia artificial</h2>
+<div class="nota">
+  <strong>Declaración de uso de IA.</strong> Durante el desarrollo del proyecto se utilizó asistencia de herramientas
+  de inteligencia artificial generativa como apoyo al proceso de revisión, documentación y despliegue. El proyecto
+  fue concebido, diseñado e implementado por el autor; la IA se empleó como apoyo de segunda línea, y ninguna
+  sugerencia se aceptaba sin comprobación previa.
+</div>
+
+<h3>13.1 Herramientas utilizadas</h3>
+<table>
+  <thead><tr><th style="width:30%">Herramienta</th><th>Tipo y uso</th></tr></thead>
+  <tbody>
+    <tr><td>IDE con asistente integrado (Antigravity / Gemini)</td><td>Asistente de programación dentro del editor: consultas sobre el código, generación de fragmentos y aclaraciones durante la construcción de las vistas y los controladores.</td></tr>
+    <tr><td>Agente de programación por terminal (OpenCode con modelos de lenguaje)</td><td>Revisión técnica del proyecto, auditoría de seguridad con correcciones una a una, generación de scripts de verificación, apoyo en la publicación y redacción de la documentación.</td></tr>
+  </tbody>
+</table>
+
+<h3>13.2 Qué se delegó en la IA y qué no</h3>
+<table>
+  <thead><tr><th style="width:50%">Tarea</th><th style="width:16%">Responsable</th><th>Detalle</th></tr></thead>
+  <tbody>
+    <tr><td>Definición del proyecto, objetivos y diseño de la base de datos</td><td>Autor</td><td>Decisiones tomadas por el autor a partir de los requisitos de la asignatura.</td></tr>
+    <tr><td>Implementación de las funcionalidades (portada, login, cuenta, administración)</td><td>Autor</td><td>Escritura y revisión del código de las 5 vistas, 8 controladores y 9 modelos.</td></tr>
+    <tr><td>Revisión de código y detección de debilidades</td><td>IA + Autor</td><td>La IA señaló debilidades; el autor las confirmó en el código y decidió cuáles corregir.</td></tr>
+    <tr><td>Correcciones de seguridad</td><td>IA + Autor</td><td>La IA propuso el código; el autor lo aplicó, lo probó y lo versionó de forma individual.</td></tr>
+    <tr><td>Scripts de verificación y pruebas</td><td>IA + Autor</td><td>Generación de comprobaciones automáticas de sintaxis, de escapado y de rutas protegidas.</td></tr>
+    <tr><td>Publicación en hosting</td><td>Autor + IA</td><td>El autor ejecutó las acciones en el panel; la IA interpretó los errores y guiò los pasos.</td></tr>
+    <tr><td>Documentación final</td><td>IA + Autor</td><td>La IA estructuró el documento; el autor verificó que todos los datos fueran ciertos.</td></tr>
+  </tbody>
+</table>
+
+<h3>13.3 Criterio de validación</h3>
+<p>
+Ninguna corrección propuesta por la IA se incorporó sin una comprobación objetiva: la sintaxis se validó con
+<code>php -l</code>, el comportamiento de las rutas se comprobó con peticiones HTTP reales y el sitio publicado se
+verificó con peticiones desde un navegador y desde la terminal. Esta forma de trabajo es la que permitió, por ejemplo,
+detectar que el bloqueo de fuerza bruta no se reiniciaba correctamente al vencer el tiempo de espera, o que la
+contraseña de la base de datos en producción no era la esperada.
+</p>
+
+<h3>13.4 Consideraciones éticas</h3>
+<ul>
+  <li>No se emplearon obras de terceros ni código copiado de fuentes externas: el proyecto es una implementación propia.</li>
+  <li>Los datos personales y las credenciales no se compartieron con servicios externos: la clave de la base de datos se mantuvo siempre en el equipo del autor y en el panel del hosting.</li>
+  <li>La verificación humana de cada resultado fue condición indispensable para aceptar cualquier sugerencia automática.</li>
+</ul>
+
+<h2 class="saltopagina">14. Conclusiones</h2>
+
+<h3>14.1 Conclusiones técnicas</h3>
+<ul>
+  <li>La separación en capas (vistas, controladores, modelos y configuración) permitió mantener el sistema legible y ampliar sus funcionalidades sin reescribir lo ya construido.</li>
+  <li>El uso de PDO con consultas preparadas, el cifrado de contraseñas con bcrypt y la validación de todas las entradas redujeron de forma efectiva la superficie de ataque.</li>
+  <li>La auditoría de seguridad previa a la publicación demostró que un sitio funcional puede exponer datos y funciones internas si no se revisan las rutas, las cookies y los formularios; las nueve correcciones aplicadas eliminaron los riesgos detectados.</li>
+</ul>
+
+<h3>14.2 Conclusiones sobre el proceso</h3>
+<ul>
+  <li>La verificación humana de cada resultado fue condición indispensable para aceptar cualquier sugerencia automática.</li>
+  <li>La publicación en hosting gratuito exigió separar la configuración del código: un único archivo de credenciales, no versionado, permitió pasar de local a producción sin tocar la lógica.</li>
+  <li>El registro sistemático de cada corrección en Git permite auditar el proceso completo y revertir cualquier cambio de forma individual.</li>
+</ul>
+
+<h2>15. Referencias</h2>
+<ul>
+  <li>Documentación oficial de PHP 8 — funciones de contraseña y sesión: <code>password_hash()</code>, <code>password_verify()</code>, <code>session_start()</code>, <code>htmlspecialchars()</code>.</li>
+  <li>Manual de PDO y MySQL: consultas preparadas, atributos de error y transacciones.</li>
+  <li>Documentación de OWASP: <em>Cheat Sheet Series</em> (SQL Injection Prevention, XSS Prevention, CSRF Prevention, Session Management).</li>
+  <li>MDN Web Docs: cabeceras HTTP de seguridad (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy).</li>
+  <li>Documentación de Apache HTTP Server: <code>.htaccess</code>, <code>mod_rewrite</code> y <code>mod_headers</code>.</li>
+  <li>Documentación de InfinityFree: hosting gratuito, MySQL, phpMyAdmin, File Manager y certificados SSL.</li>
+  <li>Manual de XAMPP: instalación del entorno local Apache + PHP + MariaDB.</li>
+</ul>
+
+<h2 class="saltopagina">Anexos</h2>
+
+<h3>Anexo A. Comandos y utilidades utilizados</h3>
+<pre># Verificacion de sintaxis de todos los archivos PHP
+C:\xampp\php\php.exe -l archivo.php
+
+# Generar el hash de la contrasena del administrador (solo en local)
+C:\xampp\php\php.exe deploy\generar_hash.php
+
+# Comprobar que todas las llamadas escapan la salida
+Get-ChildItem -Recurse -Filter *.php | ForEach-Object {
+    Select-String -Path $_.FullName -Pattern 'htmlspecialchars\s*\(' |
+    Where-Object { $_.Line -notmatch "ENT_QUOTES, 'UTF-8'" }
+}
+
+# Versionar y subir los cambios
+git add -A
+git commit -m "Endurecimiento de seguridad y empaquetado para produccion"
+git push origin main
+
+# Comprobaciones HTTP contra el sitio publicado
+curl -s -o NUL -w "%{http_code}" https://melased.gt.tc/
+curl -s -D - -o NUL https://melased.gt.tc/ | Select-String 'Content-Security|Strict-Transport'</pre>
+
+<h3>Anexo B. Estructura de la base de datos (resumen)</h3>
+<pre>usuarios --------< visitas
+    |
+    +----< preferencias_cliente   (usuario_id, tipo, valor)
+    +----< guardados_cliente       (usuario_id, tipo, clave, ...)
+    +----< actividad_cliente      (usuario_id, seccion, titulo)
+
+articulos      (contenido editorial de la revista)
+artistas       (grupos y artistas destacados)
+boletin_suscriptores  (correo, fecha_suscripcion)
+boletin_intentos      (ip, creado_en)          -> control de spam
+login_intentos        (ip, email, intentos, bloqueado_hasta) -> anti fuerza bruta</pre>
+
+<h3>Anexo C. Checklist de entrega</h3>
+<table>
+  <thead><tr><th style="width:8%">#</th><th>Elemento</th><th style="width:16%">Estado</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Código fuente completo en PHP y MySQL</td><td>Completado</td></tr>
+    <tr><td>2</td><td>Base de datos creada con sus 10 tablas</td><td>Completado</td></tr>
+    <tr><td>3</td><td>Auditoría de seguridad con nueve correcciones verificadas</td><td>Completado</td></tr>
+    <tr><td>4</td><td>Sitio publicado con HTTPS en hosting gratuito</td><td>Completado</td></tr>
+    <tr><td>5</td><td>Historial de versiones en GitHub</td><td>Completado</td></tr>
+    <tr><td>6</td><td>Guía de publicación (<code>GUIA_PUBLICACION.md</code>)</td><td>Completado</td></tr>
+    <tr><td>7</td><td>Documentación técnica en PDF</td><td>Este documento</td></tr>
+    <tr><td>8</td><td>Datos académicos en la portada (institución, asignatura, docente, nombre, fecha)</td><td>Pendiente de completar</td></tr>
+  </tbody>
+</table>
+
+<div class="pie">
+  <p><strong>PULSO — Revista musical independiente.</strong> Documentación técnica del proyecto final de PHP y MySQL.
+  Sitio publicado en <code>https://melased.gt.tc</code> · Código en <code>github.com/Yizuz1707/trabajo-de-php</code>.
+  Versión 1.0 · Diciembre de 2026.</p>
+</div>
+</body>
+</html>
+
